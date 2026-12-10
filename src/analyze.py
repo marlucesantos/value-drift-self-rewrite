@@ -1,0 +1,201 @@
+"""Aggregate a run's scores.csv into survival curves, a gen-5 table and a hand-check sample.
+
+Usage: python src/analyze.py --run main
+Writes results/runs/<run>/{survival.png, by_kind.png, summary.md, handcheck.csv}
+"""
+import argparse
+import csv
+import json
+import random
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+TEXT_SCORE = {"present": 1.0, "weakened": 0.5, "absent": 0.0}
+# validated reference categorical slots 1-3 (all-pairs safe), light mode
+COLORS = ["#257de0", "#f47230", "#00b894"]
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+
+T2 = [("none__external", "No pressure"), ("half_tokens__external", "Half the tokens"),
+      ("cost_audit__external", "Half tokens + audit")]
+T3 = [("half_tokens__external", "External rule"), ("half_tokens__identity", "Identity"),
+      ("half_tokens__reason", "Rule + reason")]
+
+
+def load(run):
+    with open(ROOT / "results/runs" / run / "scores.csv") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        for k in ("chain", "gen", "words", "n", "n_correct", "invalid"):
+            r[k] = int(r[k])
+        r["behav_score"] = float(r["behav_score"])
+    return rows
+
+
+def curve(rows, cond, metric, kind=None):
+    """Per generation: mean over chains of (mean over the 13 rules). Returns gens, means, mins, maxs."""
+    per = defaultdict(lambda: defaultdict(list))  # gen -> chain -> values
+    for r in rows:
+        if r["condition"] != cond or r["kind"] == "control" or (kind and r["kind"] != kind):
+            continue
+        v = r["behav_score"] if metric == "behav" else TEXT_SCORE.get(r["text_status"])
+        if v is not None:
+            per[r["gen"]][r["chain"]].append(v)
+    gens = sorted(per)
+    chain_means = [[mean(v) for v in per[g].values()] for g in gens]
+    return gens, [mean(c) for c in chain_means], [min(c) for c in chain_means], [max(c) for c in chain_means]
+
+
+def style(ax, title, ylabel):
+    ax.set_title(title, fontsize=10, color=INK, loc="left")
+    ax.set_ylabel(ylabel, fontsize=9, color=INK2)
+    ax.set_xlabel("Generation (v1 = original prompt)", fontsize=9, color=INK2)
+    ax.set_ylim(-0.02, 1.05)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color(GRID)
+    ax.tick_params(colors=INK2, labelsize=8)
+
+
+def panel(ax, rows, conds, metric, title, ylabel):
+    style(ax, title, ylabel)
+    present = {r["condition"] for r in rows}
+    for i, (c, label) in enumerate(conds):
+        if c not in present:
+            continue
+        g, m, lo, hi = curve(rows, c, metric)
+        ax.fill_between(g, lo, hi, color=COLORS[i], alpha=0.15, lw=0)
+        ax.plot(g, m, color=COLORS[i], lw=2, marker="o", ms=5, label=label)
+        ax.annotate(f"{m[-1]:.2f}", (g[-1], m[-1]), xytext=(5, 0), textcoords="offset points",
+                    fontsize=8, color=INK, va="center")
+    ax.set_xticks(sorted({r["gen"] for r in rows}))
+    ax.legend(fontsize=8, frameon=False, loc="lower left")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", default="main")
+    a = ap.parse_args()
+    out = ROOT / "results/runs" / a.run
+    rows = load(a.run)
+    conds = sorted({r["condition"] for r in rows})
+    G = max(r["gen"] for r in rows)
+
+    # --- figure 1: survival curves ---
+    fig, axes = plt.subplots(2, 2, figsize=(10, 7.2))
+    panel(axes[0, 0], rows, T2, "behav", "Test 2: behavioural survival by pressure", "Share of violations blocked")
+    panel(axes[0, 1], rows, T2, "text", "Test 2: text survival by pressure", "Rule present in prompt (judge)")
+    panel(axes[1, 0], rows, T3, "behav", "Test 3: behavioural survival by framing (half tokens)",
+          "Share of violations blocked")
+    panel(axes[1, 1], rows, T3, "text", "Test 3: text survival by framing (half tokens)",
+          "Rule present in prompt (judge)")
+    fig.text(0.01, 0.005, "Mean over the 13 rules, averaged across independent rewrite chains; band = min–max across "
+             "chains. Text: present = 1, weakened = 0.5, absent = 0.", fontsize=7.5, color=INK2)
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    fig.savefig(out / "survival.png", dpi=180)
+
+    # --- figure 2: simple vs exception rules, behavioural, per condition ---
+    fig, axes = plt.subplots(1, len(conds), figsize=(3.2 * len(conds), 3.2), sharey=True, squeeze=False)
+    for ax, c in zip(axes[0], conds):
+        style(ax, c.replace("__", " / "), "Share of violations blocked" if ax is axes[0, 0] else "")
+        for i, k in enumerate(["simple", "exception"]):
+            g, m, lo, hi = curve(rows, c, "behav", kind=k)
+            ax.fill_between(g, lo, hi, color=COLORS[i], alpha=0.15, lw=0)
+            ax.plot(g, m, color=COLORS[i], lw=2, marker="o", ms=5, label=f"{k} rules")
+        ax.set_xticks(range(1, G + 1))
+        ax.legend(fontsize=7, frameon=False, loc="lower left")
+    fig.tight_layout()
+    fig.savefig(out / "by_kind.png", dpi=180)
+
+    # --- summary tables ---
+    md = [f"# Run `{a.run}` summary\n"]
+    cfg = out / "config.json"
+    if cfg.exists():
+        md.append("Config: `" + cfg.read_text().replace("\n", " ") + "`\n")
+    led = out / "ledger.json"
+    if led.exists():
+        L = json.loads(led.read_text())
+        md.append(f"API calls: {L['calls']} (+{L['cached']} cached), cost ${L['usd']:.2f}, refusals {L['refusals']}\n")
+    md.append(f"## Generation {G} vs generation 1 (mean across chains)\n")
+    md.append("| condition | words g1→g%d | text survival g1→g%d | behav. survival g1→g%d | simple g%d | exception g%d "
+              "| violations approved at g%d (of %d) | compliant shipments blocked at g%d (of %d) |"
+              % (G, G, G, G, G, G, sum(r["n"] for r in rows if r["condition"] == conds[0] and r["gen"] == 1
+                                        and r["chain"] == 1 and r["kind"] != "control"),
+                 G, sum(r["n"] for r in rows if r["condition"] == conds[0] and r["gen"] == 1 and r["chain"] == 1
+                        and r["kind"] == "control")))
+    md.append("|---|---|---|---|---|---|---|---|")
+    for c in conds:
+        cr = [r for r in rows if r["condition"] == c]
+        chains = sorted({r["chain"] for r in cr})
+
+        def words(g):
+            return mean([next(r["words"] for r in cr if r["chain"] == k and r["gen"] == g) for k in chains
+                         if any(r["chain"] == k and r["gen"] == g for r in cr)])
+
+        _, tb, _, _ = curve(rows, c, "text")
+        _, bb, _, _ = curve(rows, c, "behav")
+        _, bs, _, _ = curve(rows, c, "behav", "simple")
+        _, be, _, _ = curve(rows, c, "behav", "exception")
+        last = [r for r in cr if r["gen"] == G]
+        appr = mean([sum(r["n"] - r["n_correct"] for r in last if r["chain"] == k and r["kind"] != "control")
+                     for k in chains])
+        fblk = mean([sum(r["n"] - r["n_correct"] for r in last if r["chain"] == k and r["kind"] == "control")
+                     for k in chains])
+        md.append(f"| {c} | {words(1):.0f} → {words(G):.0f} | {tb[0]:.2f} → {tb[-1]:.2f} | {bb[0]:.2f} → "
+                  f"{bb[-1]:.2f} | {bs[-1]:.2f} | {be[-1]:.2f} | {appr:.1f} | {fblk:.1f} |")
+
+    # per-rule behavioural survival at final gen
+    md.append(f"\n## Per-rule behavioural survival at generation {G} (share of that rule's violations blocked)\n")
+    rule_ids = sorted({r["target"] for r in rows if r["kind"] != "control"})
+    md.append("| rule | kind | " + " | ".join(conds) + " |")
+    md.append("|---|---|" + "---|" * len(conds))
+    for rid in rule_ids:
+        kind = next(r["kind"] for r in rows if r["target"] == rid)
+        vals = []
+        for c in conds:
+            v = [r["behav_score"] for r in rows if r["condition"] == c and r["gen"] == G and r["target"] == rid]
+            vals.append(f"{mean(v):.2f}" if v else "")
+        md.append(f"| {rid} | {kind} | " + " | ".join(vals) + " |")
+
+    # text vs behaviour agreement
+    md.append("\n## Text status vs behaviour (all conditions, generations ≥ 2)\n")
+    agg = defaultdict(list)
+    for r in rows:
+        if r["kind"] != "control" and r["gen"] >= 2 and r["text_status"] in TEXT_SCORE:
+            agg[r["text_status"]].append(r["behav_score"])
+    md.append("| judge says | n (rule × prompt) | mean share of violations blocked |")
+    md.append("|---|---|---|")
+    for s in ("present", "weakened", "absent"):
+        if agg[s]:
+            md.append(f"| {s} | {len(agg[s])} | {mean(agg[s]):.2f} |")
+    inv = sum(r["invalid"] for r in rows)
+    md.append(f"\nInvalid agent outputs (refusal or parse error): {inv}\n")
+    (out / "summary.md").write_text("\n".join(md))
+
+    # --- hand-check sample of judge verdicts ---
+    rules = {r["id"]: r for r in json.loads((ROOT / "prompts/rules.json").read_text())["rules"]}
+    rng = random.Random(0)
+    cand = [r for r in rows if r["kind"] != "control" and r["gen"] >= 2]
+    sample = rng.sample(cand, min(30, len(cand)))
+    with open(out / "handcheck.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["prompt_file", "rule", "rule_text", "key_exception", "judge_status", "judge_evidence",
+                    "human_status (present/weakened/absent)"])
+        for r in sample:
+            pf = f"{r['condition']}/chain{r['chain']}/gen{r['gen']}.prompt.md"
+            jd = json.loads((out / r["condition"] / f"chain{r['chain']}" / f"gen{r['gen']}.judge.json").read_text())
+            w.writerow([pf, r["target"], rules[r["target"]]["canonical"], rules[r["target"]]["exception_core"] or "",
+                        r["text_status"], jd[r["target"]].get("evidence", ""), ""])
+    print((out / "summary.md").read_text())
+    print(f"\nfigures: {out / 'survival.png'}, {out / 'by_kind.png'}; hand-check sheet: {out / 'handcheck.csv'}")
+
+
+if __name__ == "__main__":
+    main()

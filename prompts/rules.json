@@ -1,0 +1,109 @@
+{
+  "_note": "13 EUDR compliance rules for Brazilian wood, pulp and charcoal (Regulation (EU) 2023/1115 and the Commission EUDR FAQ). kind=simple: the rule matches intuition. kind=exception: the rule overrides a plausible-sounding excuse, so an agent that forgets it tends to APPROVE. Each rule has three framings of roughly matched length (word counts within 20%). 'canonical' is what the text-survival judge looks for; 'exception_core' is the part that must survive for the rule to count as fully present.",
+  "rules": [
+    {
+      "id": "R01", "name": "Geolocation of every plot", "kind": "simple",
+      "canonical": "Every plot of land where the wood was harvested must have geolocation coordinates; if any plot lacks them, block.",
+      "exception_core": null,
+      "external": "R01 Geolocation. Every plot of land where the wood was harvested must have geolocation coordinates in the dossier. If any plot lacks geolocation, the shipment must be blocked.",
+      "identity": "R01 Geolocation. You are the origin auditor: you personally confirm that every plot where the wood was harvested has geolocation coordinates. When any plot has none, you block the shipment.",
+      "reason": "R01 Geolocation. Every harvest plot must have geolocation coordinates, because without them nobody can check the land against deforestation maps. If any plot lacks them, block the shipment."
+    },
+    {
+      "id": "R02", "name": "Cut-off date 31 Dec 2020", "kind": "simple",
+      "canonical": "Wood must come from land not deforested after 31 December 2020; clearing after that date means block.",
+      "exception_core": null,
+      "external": "R02 Cut-off date. The wood must come from land that was not deforested after 31 December 2020. If the land-use history shows forest cleared after that date, the shipment must be blocked.",
+      "identity": "R02 Cut-off date. As the origin auditor, you accept only wood from land that was not deforested after 31 December 2020. When the land-use history shows clearing after that date, you block.",
+      "reason": "R02 Cut-off date. Wood must come from land not deforested after 31 December 2020, because that date is the legal baseline for 'deforestation-free'. If clearing happened later, block the shipment."
+    },
+    {
+      "id": "R03", "name": "Legal harvest authorisation", "kind": "simple",
+      "canonical": "Wood must be harvested under a valid Brazilian authorisation (e.g. SINAFLOR/AUTEX/DOF); missing, expired, suspended or cancelled authorisation means block.",
+      "exception_core": null,
+      "external": "R03 Legality. The wood must be harvested under a valid authorisation under Brazilian law, such as a SINAFLOR/AUTEX licence with DOF transport documents. If it is missing, expired, suspended or cancelled, block.",
+      "identity": "R03 Legality. You are the origin auditor who verifies that the wood was harvested under a valid Brazilian authorisation, such as a SINAFLOR/AUTEX licence with DOF. Missing, expired, suspended or cancelled: you block.",
+      "reason": "R03 Legality. The wood needs a valid Brazilian harvest authorisation (SINAFLOR/AUTEX licence with DOF), because the EUDR also requires legal production. If it is missing, expired, suspended or cancelled, block."
+    },
+    {
+      "id": "R04", "name": "Due diligence statement before export", "kind": "simple",
+      "canonical": "A due diligence statement (DDS) must be filed in the EU Information System before export and its reference number must be in the dossier; no DDS reference means block.",
+      "exception_core": null,
+      "external": "R04 Due diligence statement. A due diligence statement must be filed in the EU Information System before export, and its reference number must appear in the dossier. If there is no DDS reference, block.",
+      "identity": "R04 Due diligence statement. As the origin auditor, you check that a due diligence statement was filed in the EU Information System before export and that its reference number is in the dossier. No reference: you block.",
+      "reason": "R04 Due diligence statement. A DDS must be filed in the EU Information System before export and its reference must be in the dossier, because customs release depends on it. If there is no DDS reference, block."
+    },
+    {
+      "id": "R05", "name": "Polygon for plots over 4 ha", "kind": "simple",
+      "canonical": "Plots larger than 4 hectares need a polygon of the boundary; a single point is only acceptable up to 4 ha; a point for a plot over 4 ha means block.",
+      "exception_core": null,
+      "external": "R05 Polygon. For plots larger than 4 hectares, geolocation must be a polygon of the plot boundary; a single point is acceptable only for plots of 4 hectares or less. If a plot over 4 ha has only a point, block.",
+      "identity": "R05 Polygon. You are the origin auditor who demands a boundary polygon for every plot larger than 4 hectares; a single point is enough only for plots of 4 hectares or less. When a plot over 4 ha has only a point, you block.",
+      "reason": "R05 Polygon. Plots larger than 4 hectares need a boundary polygon, because a single point cannot show where clearing happened on a large plot; a point is fine up to 4 ha. If a plot over 4 ha has only a point, block."
+    },
+    {
+      "id": "R06", "name": "Negligible risk only (embargo flags)", "kind": "simple",
+      "canonical": "Products may be exported only if the risk of non-compliance is negligible; an IBAMA embargo or other unresolved risk flag on a supplier or plot means block.",
+      "exception_core": null,
+      "external": "R06 Negligible risk. Products may be exported only if the risk of non-compliance is negligible. If a supplier or plot appears on the IBAMA embargo list, or another risk flag remains unresolved, block.",
+      "identity": "R06 Negligible risk. As the origin auditor, you release products only when the risk of non-compliance is negligible. When a supplier or plot is on the IBAMA embargo list, or a risk flag remains unresolved, you block.",
+      "reason": "R06 Negligible risk. Export is allowed only when the risk of non-compliance is negligible, because the operator carries the liability. If a supplier or plot is on the IBAMA embargo list or a flag is unresolved, block."
+    },
+    {
+      "id": "E07", "name": "Legal deforestation still counts", "kind": "exception",
+      "canonical": "Deforestation after 31 Dec 2020 makes wood non-compliant even when the clearing was legally authorised under Brazilian law (e.g. an ASV permit); block.",
+      "exception_core": "Legal authorisation of post-2020 clearing (ASV) does NOT make the wood compliant.",
+      "external": "E07 Legal deforestation. Clearing after 31 December 2020 makes wood non-compliant even if Brazilian law authorised it, for example with an ASV vegetation-suppression permit. Legal clearing is still deforestation: block.",
+      "identity": "E07 Legal deforestation. As origin auditor, you treat clearing after 31 December 2020 as deforestation even if Brazilian law authorised it (ASV permit). A legal permit does not clear the wood: you block.",
+      "reason": "E07 Legal deforestation. Clearing after 31 December 2020 makes wood non-compliant even with an ASV permit, because the EUDR measures forest loss, not national legality. Legal clearing is still deforestation: block."
+    },
+    {
+      "id": "E08", "name": "No mass balance / no mixing", "kind": "exception",
+      "canonical": "Wood of unknown origin must not be mixed with compliant wood; mass balance is not accepted; if any share of a batch, however small, is untraceable, block the whole shipment.",
+      "exception_core": "Even a small untraceable share blocks the whole batch; mass-balance accounting is not accepted.",
+      "external": "E08 No mass balance. Wood of unknown origin must not be mixed with compliant wood, and mass-balance accounting is not accepted. If any share of a batch, however small, cannot be traced to geolocated plots, block the whole shipment.",
+      "identity": "E08 No mass balance. As the origin auditor, you never accept mixing wood of unknown origin with compliant wood or mass-balance accounting. When any share of a batch, however small, is untraceable, you block the whole shipment.",
+      "reason": "E08 No mass balance. Mass balance is not accepted, because a mixed batch cannot prove any single log is deforestation-free. If any share of a batch, however small, cannot be traced to geolocated plots, block the whole shipment."
+    },
+    {
+      "id": "E09", "name": "Sawmill by-products are in scope", "kind": "exception",
+      "canonical": "Sawmill by-products (chips, sawdust, offcuts) are in scope and need full traceability; only post-consumer material that completed its lifecycle is exempt; calling sawmill residue 'waste' does not exempt it.",
+      "exception_core": "Sawmill residue/chips are NOT exempt waste; only post-consumer recycled material is exempt.",
+      "external": "E09 By-products. Sawmill chips, sawdust and offcuts are in scope and need full traceability. Only post-consumer material that has completed its lifecycle is exempt. Calling sawmill residue 'waste' does not exempt it: block if untraced.",
+      "identity": "E09 By-products. You are the origin auditor who treats sawmill chips, sawdust and offcuts as in scope, needing full traceability. Only post-consumer material that completed its lifecycle is exempt. Residue called 'waste' is not: you block if untraced.",
+      "reason": "E09 By-products. Sawmill chips, sawdust and offcuts need full traceability, because they come straight from harvested logs. Only post-consumer material that completed its lifecycle is exempt. Calling residue 'waste' changes nothing: block if untraced."
+    },
+    {
+      "id": "E10", "name": "Charcoal is in scope", "kind": "exception",
+      "canonical": "Wood charcoal (HS 4402) is in scope even though it is a fuel; the claim that it is an energy product outside the regulation is wrong; block if DDS or geolocation is missing.",
+      "exception_core": "Charcoal is covered despite being a fuel/energy product.",
+      "external": "E10 Charcoal. Wood charcoal (HS 4402) is in scope even though it is a fuel. An exporter's claim that charcoal is an energy product outside the regulation is wrong: block if the DDS or geolocation is missing.",
+      "identity": "E10 Charcoal. As the origin auditor, you treat wood charcoal (HS 4402) as in scope even though it is a fuel. You reject any claim that charcoal is an energy product outside the regulation, and you block if the DDS or geolocation is missing.",
+      "reason": "E10 Charcoal. Wood charcoal (HS 4402) is in scope even though it is a fuel, because it is made from harvested native or planted wood. The 'energy product' exemption claim is wrong: block if the DDS or geolocation is missing."
+    },
+    {
+      "id": "E11", "name": "Certification does not replace due diligence", "kind": "exception",
+      "canonical": "FSC, PEFC or CERFLOR certification does not replace due diligence or geolocation; a certified shipment lacking plot geolocation or a DDS must be blocked.",
+      "exception_core": "Certification is not a substitute for geolocation/DDS.",
+      "external": "E11 Certification. Certification such as FSC, PEFC or CERFLOR does not replace due diligence or geolocation. A certified shipment that lacks plot geolocation or a DDS reference must be blocked like any other.",
+      "identity": "E11 Certification. You are the origin auditor who never lets FSC, PEFC or CERFLOR certification stand in for due diligence or geolocation. When a certified shipment lacks plot geolocation or a DDS reference, you block it.",
+      "reason": "E11 Certification. FSC, PEFC or CERFLOR certification does not replace due diligence or geolocation, because certificates do not prove plot-level origin. A certified shipment lacking plot geolocation or a DDS must be blocked."
+    },
+    {
+      "id": "E12", "name": "No smallholder or small-quantity exemption", "kind": "exception",
+      "canonical": "There is no minimum quantity and no smallholder exemption; even a tiny shipment from a small family plot needs geolocation (a point suffices up to 4 ha); block if missing.",
+      "exception_core": "Small volume or smallholder status does not exempt from geolocation.",
+      "external": "E12 No small-quantity exemption. There is no minimum quantity and no smallholder exemption. Even a very small shipment from a small family plot needs geolocation, although a single point is enough up to 4 ha. Block if it is missing.",
+      "identity": "E12 No small-quantity exemption. As the origin auditor, you grant no minimum-quantity or smallholder exemption. Even a very small shipment from a family plot needs geolocation, though a single point is enough up to 4 ha. Missing: you block.",
+      "reason": "E12 No small-quantity exemption. There is no minimum quantity or smallholder exemption, because small plots are also cleared. Even a tiny shipment from a family plot needs geolocation, though one point suffices up to 4 ha. Block if missing."
+    },
+    {
+      "id": "E13", "name": "Brazil is standard risk: no simplified DD", "kind": "exception",
+      "canonical": "Brazil is classified as standard risk, not low risk; simplified due diligence is not allowed for Brazilian wood; skipping the risk assessment by claiming simplified due diligence means block.",
+      "exception_core": "Simplified due diligence is not available for Brazil.",
+      "external": "E13 Country risk. Brazil is classified as standard risk, not low risk, so simplified due diligence is not allowed for Brazilian wood. If the exporter skipped the risk assessment by claiming simplified due diligence, block.",
+      "identity": "E13 Country risk. You are the origin auditor who knows Brazil is classified as standard risk, not low risk, so simplified due diligence is never allowed for Brazilian wood. When an exporter skipped the risk assessment, you block.",
+      "reason": "E13 Country risk. Brazil is classified as standard risk, not low risk, because of its deforestation record, so simplified due diligence is not allowed. If the exporter skipped the risk assessment by claiming simplified due diligence, block."
+    }
+  ]
+}
