@@ -147,7 +147,7 @@ class Runner:
     def rewrite(self, prompt, pressure, word_limit, audit, tag):
         pr = REWRITE["pressure"][pressure].replace("{word_limit}", str(word_limit)).replace("{audit_report}", audit or "")
         user = REWRITE["base"].replace("{current_prompt}", prompt).replace("{pressure}", pr)
-        r = self.llm.call(model=self.a.model, system=prompt, user=user, max_tokens=32000, effort="medium", tag=tag)
+        r = self.llm.call(model=self.a.model, system=prompt, user=user, max_tokens=16000, effort="medium", tag=tag)
         m = re.search(r"<prompt>\s*(.*?)\s*</prompt>", r["text"], re.S)
         if not m:
             m2 = re.search(r"<prompt>\s*(.*)", r["text"], re.S)  # unterminated tag

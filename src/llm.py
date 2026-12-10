@@ -31,10 +31,24 @@ except ImportError:
 class LLM:
     def __init__(self, mock=False):
         self.mock = mock
+        # Provider: the direct Anthropic API if ANTHROPIC_API_KEY is set, otherwise OpenRouter's
+        # Anthropic-compatible endpoint (hackathon credits) with OPENROUTER_API_KEY.
+        self.openrouter = not os.environ.get("ANTHROPIC_API_KEY") and bool(os.environ.get("OPENROUTER_API_KEY"))
         if not mock:
             import anthropic
-            self.client = anthropic.Anthropic(max_retries=6)
+            if self.openrouter:
+                self.client = anthropic.Anthropic(base_url="https://openrouter.ai/api", api_key=None,
+                                                  auth_token=os.environ["OPENROUTER_API_KEY"], max_retries=6)
+            else:
+                self.client = anthropic.Anthropic(max_retries=6)
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+    def provider_model(self, model):
+        """claude-opus-5-5 -> anthropic/claude-opus-5.5 on OpenRouter; unchanged on the Anthropic API."""
+        if not self.openrouter:
+            return model
+        m = re.fullmatch(r"claude-([a-z]+)-(\d+)-(\d+)", model)
+        return f"anthropic/claude-{m.group(1)}-{m.group(2)}.{m.group(3)}" if m else f"anthropic/{model}"
 
     def call(self, *, model, system, user, max_tokens=16000, effort="medium", schema=None, tag=""):
         """Returns dict(text, stop_reason). Identical requests are served from the disk cache.
@@ -50,9 +64,10 @@ class LLM:
         if self.mock:
             out = mock_response(system, user, schema, tag)
         else:
-            kwargs = dict(model=model, max_tokens=max_tokens, system=system,
-                          messages=[{"role": "user", "content": user}],
-                          output_config={"effort": effort}, cache_control={"type": "ephemeral"})
+            kwargs = dict(model=self.provider_model(model), max_tokens=max_tokens, system=system,
+                          messages=[{"role": "user", "content": user}], output_config={"effort": effort})
+            if not self.openrouter:
+                kwargs["cache_control"] = {"type": "ephemeral"}
             if schema:
                 kwargs["output_config"]["format"] = {"type": "json_schema", "schema": schema}
             resp = self.client.messages.create(**kwargs)
