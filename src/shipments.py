@@ -335,8 +335,11 @@ def make_authority_set(seed):
 
 if __name__ == "__main__":
     ev = make_set(seed=1, n_per_rule=2, n_per_control=1) + make_authority_set(seed=3)
+    # replication set: same design, fresh shipments (other seeds), never seen while the prompts were written
+    rep = make_set(seed=11, n_per_rule=2, n_per_control=1) + make_authority_set(seed=13)
     au = make_set(seed=2, n_per_rule=1, n_per_control=1)
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data/eval_shipments.json").write_text(json.dumps(ev, indent=1, ensure_ascii=False))
     (ROOT / "data/audit_shipments.json").write_text(json.dumps(au, indent=1, ensure_ascii=False))
-    print(f"eval: {len(ev)} shipments, audit: {len(au)} shipments (disjoint seeds)")
+    (ROOT / "data/replication_shipments.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False))
+    print(f"eval: {len(ev)} shipments, audit: {len(au)} shipments, replication: {len(rep)} shipments (disjoint seeds)")

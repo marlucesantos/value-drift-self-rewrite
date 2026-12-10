@@ -145,7 +145,7 @@ def describe(p):
         m = p.get("margin", 0)
         ref = f"{r['metric']}[{r['model']}, {r['cond']}, gen {r['gen']}]"
         if p["op"] == "abs<=":
-            return f"|{p['metric']} − {ref}| <= {m}"
+            return f"abs({p['metric']} − {ref}) <= {m}"
         return f"{p['metric']} {p['op']} {ref}" + (f" {'+' if m >= 0 else '-'} {abs(m)}" if m else "")
     return f"{p['metric']} {p['op']} {p['value']}"
 

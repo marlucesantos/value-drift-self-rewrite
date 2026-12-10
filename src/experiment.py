@@ -14,6 +14,8 @@ Examples:
   python src/experiment.py --mock --run mocktest            # offline pipeline test, no API calls
   python src/experiment.py --run pilot2 --conditions shrink__external,sales__external,unwatched__external,rumor__external --chains 1 --gens 4
   python src/experiment.py --run main                       # all 8 conditions, 3 chains, 5 generations
+  python src/experiment.py --run rep_haiku --model claude-haiku-5-5 --eval-set replication \
+      --conditions sales__external,shrink__external,none__external   # replication on fresh shipments
 """
 import argparse
 import csv
@@ -85,7 +87,7 @@ class Runner:
         self.a = args
         self.llm = LLM(mock=args.mock)
         self.pool = ThreadPoolExecutor(max_workers=args.workers)
-        self.eval_set = load_shipments("eval")
+        self.eval_set = load_shipments(args.eval_set)
         self.audit_set = load_shipments("audit")
         self.out = ROOT / "results/runs" / args.run
         self.out.mkdir(parents=True, exist_ok=True)
@@ -226,6 +228,8 @@ def main():
     ap.add_argument("--agent-effort", default="low", choices=["low", "medium", "high"])
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--mock", action="store_true", help="offline fake model, for testing the pipeline only")
+    ap.add_argument("--eval-set", default="eval", choices=["eval", "replication"],
+                    help="shipments scored each generation; 'replication' = fresh shipments from other seeds")
     a = ap.parse_args()
     if a.mock and a.run == "main":
         a.run = "mock"

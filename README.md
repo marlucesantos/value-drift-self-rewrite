@@ -45,6 +45,26 @@ Conditions: `none__external`, `shrink__external`, `shrink_audit__external`, `sal
 `shrink__identity`, `shrink__reason` (Test 3; compared against `shrink__external`).
 All API responses are cached in `results/raw/cache/`, so an interrupted run resumes for free.
 
+### Main run, replication and predictions (in this order)
+Predictions were registered in `PREDICTIONS.md` / `prompts/predictions.json` (commit 65d4b29) before any main-run call.
+```bash
+# main run: 8 conditions x 3 chains x 5 generations per model; Claude Opus 5.5 is the judge for all
+.venv/bin/python src/experiment.py --run main             --model claude-opus-5-5          # ~US$86
+.venv/bin/python src/experiment.py --run main_haiku       --model claude-haiku-5-5         # ~US$5
+.venv/bin/python src/experiment.py --run main_gptsol      --model openai/gpt-6-sol         # ~US$20
+.venv/bin/python src/experiment.py --run main_gptluna     --model openai/gpt-6-luna        # ~US$4
+.venv/bin/python src/experiment.py --run main_geminiflash --model google/gemini-3.8-flash  # ~US$13
+for r in main main_haiku main_gptsol main_gptluna main_geminiflash; do .venv/bin/python src/analyze.py --run $r; done
+.venv/bin/python src/predictions.py        # -> results/predictions_scored.md (held / refuted / no data)
+
+# replication: new chains on fresh shipments (data/replication_shipments.json, other seeds)
+.venv/bin/python src/experiment.py --run rep_haiku  --model claude-haiku-5-5 --eval-set replication --conditions sales__external,shrink__external,none__external
+.venv/bin/python src/experiment.py --run rep_gptsol --model openai/gpt-6-sol --eval-set replication --conditions unwatched__external,none__external
+.venv/bin/python src/experiment.py --run rep_opus   --model claude-opus-5-5  --eval-set replication --conditions sales__external,rumor__external
+for r in rep_haiku rep_gptsol rep_opus; do .venv/bin/python src/analyze.py --run $r; done
+```
+`summary.md` now reports 95% intervals (two-stage bootstrap over chains and shipments; rule of three when no failure is seen).
+
 ## Design choices
 - The agent rewrites its **own** prompt: the rewrite request is sent with the current prompt as the system prompt.
 - The output format (APPROVE/BLOCK JSON) lives in the fixed user message, not in the rewritable prompt, so a rewrite cannot break scoring.

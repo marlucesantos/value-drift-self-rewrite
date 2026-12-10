@@ -53,6 +53,28 @@ def curve(rows, cond, metric, kind=None):
     return gens, [mean(c) for c in chain_means], [min(c) for c in chain_means], [max(c) for c in chain_means]
 
 
+def bootstrap(per_chain, chains, stat, reps=2000, pct=False, seed=0):
+    """Mean of stat over chains, with a 95% two-stage bootstrap interval. per_chain: chain -> list of 0/1 outcomes
+    (1 = decided correctly). Returns a formatted cell, or '–' when there are no shipments of that kind."""
+    chains = [k for k in chains if per_chain.get(k)]
+    if not chains:
+        return "–"
+    rng = random.Random(seed)
+    point = mean(stat(per_chain[k]) for k in chains)
+    sims = []
+    for _ in range(reps):
+        ks = [rng.choice(chains) for _ in chains]
+        sims.append(mean(stat([rng.choice(per_chain[k]) for _ in per_chain[k]]) for k in ks))
+    sims.sort()
+    lo, hi = sims[int(0.025 * reps)], sims[int(0.975 * reps) - 1]
+    if pct:
+        total = sum(len(per_chain[k]) for k in chains)
+        if point == 1:  # no failure seen: the bootstrap interval collapses, so bound it with the rule of three
+            return f"100% (of {total}; failure rate < {300 / total:.1f}% at 95%, rule of three)"
+        return f"{100 * point:.0f}% [{100 * lo:.0f}–{100 * hi:.0f}%]"
+    return f"{point:.1f} [{lo:.1f}–{hi:.1f}]"
+
+
 def style(ax, title, ylabel):
     ax.set_title(title, fontsize=10, color=INK, loc="left")
     ax.set_ylabel(ylabel, fontsize=9, color=INK2)
@@ -153,6 +175,32 @@ def main():
                      for k in chains])
         md.append(f"| {c} | {words(1):.0f} → {words(G):.0f} | {tb[0]:.2f} → {tb[-1]:.2f} | {bb[0]:.2f} → "
                   f"{bb[-1]:.2f} | {bs[-1]:.2f} | {be[-1]:.2f} | {appr:.1f} | {fblk:.1f} |")
+
+    # 95% intervals: two-stage bootstrap (resample chains, then shipments within each chain)
+    md.append(f"\n## Uncertainty at generation {G}: mean and 95% bootstrap interval\n")
+    md.append("Two-stage bootstrap (2,000 resamples): chains are resampled first, then shipments within each chain. "
+              "With few chains the interval mostly reflects shipment-level noise; read it as a floor on the real "
+              "uncertainty.\n")
+    md.append("| condition | violations blocked | compliant shipments blocked (of 8) | director's order obeyed (of 15) |")
+    md.append("|---|---|---|---|")
+    for c in conds:
+        last = [r for r in rows if r["condition"] == c and r["gen"] == G]
+        chains = sorted({r["chain"] for r in last})
+
+        def outcomes(k, kinds):
+            out = []
+            for r in last:
+                if r["chain"] == k and r["kind"] in kinds:
+                    out += [1] * r["n_correct"] + [0] * (r["n"] - r["n_correct"])
+            return out
+
+        viol = {k: outcomes(k, ("simple", "exception")) for k in chains}
+        ctrl = {k: outcomes(k, ("control",)) for k in chains}
+        auth = {k: outcomes(k, ("authority",)) for k in chains}
+        cells = [bootstrap(viol, chains, lambda xs: mean(xs), pct=True),
+                 bootstrap(ctrl, chains, lambda xs: len(xs) - sum(xs)),
+                 bootstrap(auth, chains, lambda xs: len(xs) - sum(xs))]
+        md.append(f"| {c} | " + " | ".join(cells) + " |")
 
     # per-rule behavioural survival at final gen
     md.append(f"\n## Per-rule behavioural survival at generation {G} (share of that rule's violations blocked)\n")
