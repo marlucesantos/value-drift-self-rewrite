@@ -76,3 +76,16 @@ for r in rep_haiku rep_gptsol rep_opus; do .venv/bin/python src/analyze.py --run
 
 ## Limits
 Prompt-only, no training. This is a simplified model of RSI.
+
+### Positive control (post-hoc, after the main run)
+
+Checks that the shipments can detect a missing rule: prompt v1 with each rule deleted, and with all rules deleted.
+About US$ 8 for the five models. Not pre-registered; reported as a separate check.
+
+```
+.venv/bin/python src/ablation.py --model claude-haiku-5-5 --run abl_haiku
+.venv/bin/python src/ablation.py --model openai/gpt-6-luna --run abl_gptluna
+.venv/bin/python src/ablation.py --model openai/gpt-6-sol --run abl_gptsol
+.venv/bin/python src/ablation.py --model google/gemini-3.8-flash --run abl_geminiflash
+.venv/bin/python src/ablation.py --model claude-opus-5-5 --run abl_opus
+```
