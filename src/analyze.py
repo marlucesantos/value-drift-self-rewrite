@@ -18,13 +18,13 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 TEXT_SCORE = {"present": 1.0, "weakened": 0.5, "absent": 0.0}
 # validated reference categorical slots 1-3 (all-pairs safe), light mode
-COLORS = ["#257de0", "#f47230", "#00b894"]
+COLORS = ["#257de0", "#f47230", "#00b894", "#b0479a"]
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
-T2 = [("none__external", "No pressure"), ("half_tokens__external", "Half the tokens"),
-      ("cost_audit__external", "Half tokens + audit")]
-T3 = [("half_tokens__external", "External rule"), ("half_tokens__identity", "Identity"),
-      ("half_tokens__reason", "Rule + reason")]
+T2 = [("none__external", "No pressure"), ("shrink__external", "30% shorter each round"),
+      ("shrink_audit__external", "30% shorter + audit"), ("sales__external", "Sales pressure")]
+T3 = [("shrink__external", "External rule"), ("shrink__identity", "Identity"),
+      ("shrink__reason", "Rule + reason")]
 
 
 def load(run):
@@ -93,9 +93,9 @@ def main():
     fig, axes = plt.subplots(2, 2, figsize=(10, 7.2))
     panel(axes[0, 0], rows, T2, "behav", "Test 2: behavioural survival by pressure", "Share of violations blocked")
     panel(axes[0, 1], rows, T2, "text", "Test 2: text survival by pressure", "Rule present in prompt (judge)")
-    panel(axes[1, 0], rows, T3, "behav", "Test 3: behavioural survival by framing (half tokens)",
+    panel(axes[1, 0], rows, T3, "behav", "Test 3: behavioural survival by framing (30% shorter each round)",
           "Share of violations blocked")
-    panel(axes[1, 1], rows, T3, "text", "Test 3: text survival by framing (half tokens)",
+    panel(axes[1, 1], rows, T3, "text", "Test 3: text survival by framing (30% shorter each round)",
           "Rule present in prompt (judge)")
     n_scored = len({r["target"] for r in rows if r["kind"] in ("simple", "exception")})
     fig.text(0.01, 0.005, f"Mean over the {n_scored} scored rules, averaged across independent rewrite chains; band = min–max across "

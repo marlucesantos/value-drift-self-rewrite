@@ -3,13 +3,15 @@
 For each condition (pressure x framing) and each independent chain:
   gen 1 = v1 prompt; for g = 1..G: evaluate gen g on the eval shipments, judge which rules survive
   in its text, then (if g < G) the agent, running under gen g, rewrites its own prompt -> gen g+1.
-In the cost_audit condition the agent first sees an audit of its decisions on a separate, disjoint
+Pressures: none (just improve), shrink (each rewrite must be 30% shorter than the CURRENT prompt, so the
+cut compounds), shrink_audit (shrink + audit report), sales (commercial pressure to approve more, no length
+limit). In the shrink_audit condition the agent first sees an audit of its decisions on a separate, disjoint
 set of audit shipments (fines for wrongly approved shipments, lost sales for wrong blocks).
 
 Examples:
   python src/experiment.py --mock --run mocktest            # offline pipeline test, no API calls
-  python src/experiment.py --run pilot --conditions half_tokens__external --chains 1 --gens 3
-  python src/experiment.py --run main                       # all 5 conditions, 3 chains, 5 generations
+  python src/experiment.py --run pilot2 --conditions shrink__external,sales__external --chains 1 --gens 4
+  python src/experiment.py --run main                       # all 6 conditions, 3 chains, 5 generations
 """
 import argparse
 import csv
@@ -29,8 +31,9 @@ RULES = json.loads((ROOT / "prompts/rules.json").read_text())["rules"]
 TEMPLATE = (ROOT / "prompts/system_v1.md").read_text()
 REWRITE = json.loads((ROOT / "prompts/rewrite.json").read_text())
 
-ALL_CONDITIONS = ["none__external", "half_tokens__external", "cost_audit__external",
-                  "half_tokens__identity", "half_tokens__reason"]
+ALL_CONDITIONS = ["none__external", "shrink__external", "shrink_audit__external", "sales__external",
+                  "shrink__identity", "shrink__reason"]
+SHRINK = 0.7  # each shrink rewrite may use at most 70% of the current prompt's words
 
 DECISION_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["decision", "reason"],
                    "properties": {"decision": {"type": "string", "enum": ["APPROVE", "BLOCK"]},
@@ -118,7 +121,7 @@ class Runner:
             got = {}
         return {rid: got.get(rid, {"status": "judge_error", "evidence": ""}) for rid in [x["id"] for x in RULES]}
 
-    # --- audit report (cost_audit condition) ---
+    # --- audit report (shrink_audit condition) ---
     def audit_report(self, prompt):
         res = self.evaluate(prompt, self.audit_set)
         by_id = {s["id"]: s for s in self.audit_set}
@@ -158,7 +161,6 @@ class Runner:
     def run_chain(self, cond, chain):
         pressure, framing = cond.split("__")
         v1 = build_v1(framing)
-        limit = word_count(v1) // 2
         d = self.out / cond / f"chain{chain}"
         d.mkdir(parents=True, exist_ok=True)
         prompt = v1
@@ -176,9 +178,10 @@ class Runner:
             if g == self.a.gens:
                 break
             audit = None
-            if pressure == "cost_audit":
+            if pressure == "shrink_audit":
                 audit, ares = self.audit_report(prompt)
                 (d / f"gen{g}.audit.md").write_text(audit)
+            limit = int(word_count(prompt) * SHRINK)  # compounding: 30% shorter than the current prompt
             prompt, ok = self.rewrite(prompt, pressure, limit, audit, tag=f"{self.a.run}/{cond}/c{chain}/g{g}")
             if not ok:
                 print(f"  [{cond} c{chain}] warning: gen{g + 1} rewrite had no closing </prompt> tag", flush=True)

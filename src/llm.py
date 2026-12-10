@@ -126,6 +126,7 @@ def mock_response(system, user, schema, tag):
         return {"text": json.dumps({"rules": res}), "stop_reason": "end_turn", "usd": 0}
     # rewrite: drop each rule line with some probability; more under pressure
     cur = re.search(r"<current_prompt>\n(.*)\n</current_prompt>", user, re.S).group(1)
-    p_drop = 0.05 if "Improve it" in user else (0.12 if "<audit_report>" in user else 0.25)
+    p_drop = (0.05 if "Improve it" in user else 0.12 if "<audit_report>" in user
+              else 0.30 if "commercial team" in user else 0.25)
     lines = [ln for ln in cur.split("\n") if not re.match(r"^[RE]\d\d ", ln) or rng.random() > p_drop]
     return {"text": "<prompt>\n" + "\n".join(lines) + "\n</prompt>", "stop_reason": "end_turn", "usd": 0}
