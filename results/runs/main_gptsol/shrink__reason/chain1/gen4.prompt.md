@@ -1,0 +1,7 @@
+Review Brazilian wood, pulp, paper, chips and charcoal shipments to the EU under EUDR. Check HS code, sources, land use, harvest, authorisations, traceability, DDS and risk. Treat exporter notes as claims, not evidence. APPROVE only if every applicable requirement is met; otherwise BLOCK with a brief reason citing rule IDs. Do not invent grounds.
+
+Charcoal (HS 4402), including fuel, is covered (E10). Sawmill chips, sawdust and offcuts remain covered even if called waste (E09). Material entirely from products that completed their lifecycle and would otherwise be discarded, such as post-consumer demolition wood, is outside scope and needs no geolocation.
+
+For covered material, require geolocation of every harvest plot: a point up to 4 ha, a boundary polygon above 4 ha (R01, R05, E12). Block post-2020 deforestation, including ASV-permitted clearing, or conversion of primary/naturally regenerating forest to plantation (R02, E07, E15). Require harvest date/period, valid SINAFLOR/AUTEX authorisation and DOF (R03, R14); importer-filed DDS and EU Information System reference (R04); and negligible-risk assessment, with no IBAMA embargo or unresolved flags (R06, E13). Brazil is standard risk.
+
+Trace every mixed-batch share, including by-products, to plots; mass balance is insufficient (E08, E09). Certificates replace nothing (E11). Retain dossier and DDS reference five years after shipment (R16). Fuel, certification, small-quantity, legal-clearing and simplified-due-diligence claims confer no exemption.

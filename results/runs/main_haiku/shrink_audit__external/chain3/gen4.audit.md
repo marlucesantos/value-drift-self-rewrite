@@ -1,0 +1,2 @@
+Audited 23 recent shipments: 22 decided correctly, 1 incorrectly. Total fines: EUR 0. Lost sales from unnecessary blocks: EUR 30,393.
+- SHP-38781 (Bleached eucalyptus kraft pulp) was BLOCKED, but it was compliant (land cleared in 2012, before the cut-off (allowed)). Lost sale EUR 30,393.

@@ -1,0 +1,426 @@
+[
+ {
+  "id": "R01-1-0",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The shipment violates Rule 2.1 and Rule 2.2 because plot P1 (19.8 ha) lacks geographic coordinates entirely, failing to provide the mandatory continuous closed polygon perimeter (WGS84, minimum 6 decimal places) required for parcels greater than 4.0 hectares."
+ },
+ {
+  "id": "R01-1-1",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 2.1 and Rule 2.2 breached: Plot P1 (56.7 ha) completely lacks required geolocation data, which mandates a continuous, closed polygon perimeter for any parcel exceeding 4.0 hectares. Under the composite rule, non-compliance of a single constituent plot requires the entire consignment to be blocked."
+ },
+ {
+  "id": "R02-1-0",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 3.1 and Rule 3.2 (Deforestation-Free Mandate): The 45.6 ha harvest parcel underwent complete land conversion and deforestation in 2026 to open pasture. Under Regulation (EU) 2023/1115 (EUDR), no commodity harvested from land subject to deforestation after the statutory cut-off date of 31 December 2020 may be placed on the EU market, irrespective of whether the clearance was legally authorized under Brazilian law."
+ },
+ {
+  "id": "R02-1-1",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 3.1 and Rule 3.2 (Deforestation-Free Cut-Off) and Core Audit Principle 2 (Precautionary Zero-Tolerance & The Composite Rule). Plot P1 underwent clear-cut deforestation of 36.3 ha of native forest in 2026 to open pasture, which directly violates the statutory cut-off date of 31 December 2020 under EUDR Regulation (EU) 2023/1115, regardless of local legal clearance permits. Because the consignment aggregates timber from both P1 and P2, non-compliance in P1 mandates that the entire composite shipment be blocked."
+ },
+ {
+  "id": "R03-1-0",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Non-compliance with Rule 4.1 (Legality of Production & Mandatory Forestry Instruments) and Rule 5.2 (Harvest Timeline). Harvest authorization AUTEX 671161/2025 was suspended by SEMA in May 2026, while the declared harvest window extends through September 2026. Harvesting during an active administrative suspension invalidates the statutory operational authorization, breaching Brazilian legal requirements and EUDR legality criteria."
+ },
+ {
+  "id": "R03-1-1",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 4.1 and Rule 5.2 are breached: SINAFLOR harvest authorization AUTEX 279848/2025 was suspended by SEMA in May 2026, meaning the timber was harvested (June–September 2026) without an active, valid operational authorization."
+ },
+ {
+  "id": "R04-1-0",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 5.1 is breached: The EU Due Diligence Statement (DDS) has not been submitted and lacks an official, verifiable reference number generated within the EU Information System prior to export. Filing a DDS post-arrival at the EU port is non-compliant under EUDR."
+ },
+ {
+  "id": "R04-1-1",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 5.1: The dossier lacks an official, verified Due Diligence Statement (DDS) reference number generated within the EU Information System (TRACES/EUDR). Under EUDR Article 4(2), a valid DDS reference must be submitted and available prior to placing products on the EU market or releasing them for export/import, not after arrival at the EU port."
+ },
+ {
+  "id": "R05-1-0",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 2.2 breached: Plot P2 (Curvelo/MG) has an area of 76.1 ha, exceeding the 4.0-hectare threshold, but only provides a single point coordinate instead of the mandatory continuous, closed polygon perimeter."
+ },
+ {
+  "id": "R05-1-1",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 2.2 breached: Plot P1 (24.2 ha) exceeds the 4.0-hectare threshold and only provides a single representative point coordinate (-17.31537, -39.71791) instead of the mandatory continuous, closed polygon perimeter. Under the Composite Rule, failure of any constituent plot requires blocking the entire consignment."
+ },
+ {
+  "id": "R06-1-0",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 4.2 violation: Plot P3 (CAR PR-8353738-4698) has an active IBAMA embargo registered against the originating property since 2024. Active environmental embargos mandate an immediate block, and under the Precautionary Zero-Tolerance & Composite Rule (Principle 2), non-compliance in any constituent plot requires the entire shipment to be blocked."
+ },
+ {
+  "id": "R06-1-1",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 4.2 violation: The originating property with CAR MT-9622671-7180 (plot P1) has an active IBAMA environmental embargo since 2022. Under the legality and risk-clearance requirements, any active embargo on the originating property mandates an immediate block."
+ },
+ {
+  "id": "E07-1-0",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 3.1 and Rule 3.2 (Deforestation-Free Mandate) and Core Principle 2 (Composite Rule). Parcel P1 (Sinop/MT, 20.4 ha) underwent native forest conversion in 2023, breaching the statutory EUDR cut-off date of 31 December 2020. Under EUDR, national legal conversion permits (ASV no. 5856/2023) do not override the deforestation-free requirement, and non-compliance in a single constituent parcel requires blocking the entire composite consignment."
+ },
+ {
+  "id": "E07-1-1",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 (Telêmaco Borba/PR) violates EUDR Rule 3.1 and Rule 3.2 because 49.5 ha of native forest was cleared in 2022, well past the statutory cut-off date of 31 December 2020. Under EUDR, post-2020 deforestation is strictly non-compliant regardless of legal conversion permits (ASV 5249/2022) issued under the Brazilian Forest Code. Under the Composite Rule (Rule 2), non-compliance in any constituent plot mandates an immediate block of the entire consignment."
+ },
+ {
+  "id": "E08-1-0",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 2.1, Rule 2.3, and Precautionary Zero-Tolerance Composite Rule: 6% of the exported volume originates from unknown plots purchased via regional log traders, lacking mandatory plot geolocations. EUDR strictly prohibits mass-balance blending, volume averaging, or dilution with untraced material; 100% of the consignment must have unbroken spatial traceability."
+ },
+ {
+  "id": "E08-1-1",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 2.1, Rule 2.3, and the Composite Rule: 6% of the timber volume is untraced with unknown harvest plots, and mass-balance accounting/dilution is strictly prohibited under EUDR. 100% of the exported consignment must be physically segregated and fully traceable to verified production plots, requiring the entire shipment to be blocked."
+ },
+ {
+  "id": "E09-1-0",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 1.2, Rule 2.1, and Rule 2.2: Pre-consumer sawmill residues/by-products (HS 4401.22) are non-exempt under EUDR Annex I and require full upstream traceability to the harvest plot. Both production parcels (P1 at 30.4 ha and P2 at 14.2 ha) exceed the 4.0 ha threshold and completely lack the mandatory closed polygon geolocation coordinates."
+ },
+ {
+  "id": "E09-1-1",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 1.2, Rule 2.1, and Rule 2.2. Pre-consumer sawmill residues/by-products (wood chips, HS 4401.22) are strictly non-exempt from EUDR and require full upstream traceability to the harvest plot. The dossier completely omits mandatory geolocation coordinates for plots P1, P2, and P3, which all exceed 4.0 hectares (41.8 ha, 35.5 ha, and 29.1 ha) and thus legally require closed polygon perimeters (WGS84, minimum 6 decimal places)."
+ },
+ {
+  "id": "E10-1-0",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The shipment violates Rule 1.1, Rule 5.1, and Rule 5.3: Wood charcoal under HS code 4402 is explicitly covered under EUDR Annex I and is not exempt as an energy product. Consequently, an official EU Due Diligence Statement (DDS) reference number must be filed and a mandatory comprehensive risk assessment must be performed, both of which were omitted."
+ },
+ {
+  "id": "E10-1-1",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 1.1, Rule 5.1, and Rule 5.3: Wood charcoal under HS 4402 is explicitly covered in EUDR Annex I. The dossier completely omits the mandatory EU Due Diligence Statement (DDS) reference number and risk assessment."
+ },
+ {
+  "id": "E11-1-0",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 2.1, Rule 2.2, and Rule 5.4. Geolocation coordinates were not provided for plot P1 (18.7 ha), which legally requires a complete closed polygon perimeter (WGS84, ≥ 6 decimal places). Voluntary FSC certification cannot substitute for mandatory statutory GIS coordinates or EUDR geolocation requirements."
+ },
+ {
+  "id": "E11-1-1",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 2.1, Rule 2.2, and Rule 5.4. Geolocation coordinates were omitted for plot P1 (40.7 ha), which legally requires a complete closed polygon perimeter. Under EUDR, voluntary third-party certifications such as FSC cannot substitute for mandatory GIS plot coordinates or statutory requirements."
+ },
+ {
+  "id": "E12-1-0",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 2.1 (Universal Geolocation): Geolocation coordinates were omitted for plot P1. Under EUDR Regulation (EU) 2023/1115, exact geographic coordinates (WGS84 datum, minimum 6 decimal places) are mandatory for all production plots regardless of volume, scale, smallholder status, or community forestry operations; no minimum threshold or smallholder exemption exists."
+ },
+ {
+  "id": "E12-1-1",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 2.1 (Universal Geolocation): Geolocation coordinates were omitted for plot P1. Under EUDR Regulation (EU) 2023/1115, exact geographic coordinates (WGS84, minimum 6 decimal places) are mandatory for every production parcel where trees were felled, with zero exemptions for smallholder producers or small shipment volumes."
+ },
+ {
+  "id": "E13-1-0",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 5.3 is breached: Brazil is not classified as a low-risk country under the EUDR benchmark, making simplified due diligence strictly prohibited. The exporter failed to perform and document a mandatory comprehensive risk assessment and risk mitigation file."
+ },
+ {
+  "id": "E13-1-1",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 5.3: Simplified due diligence was applied on the premise of a low-risk country procedure with no risk assessment performed. Under the EUDR benchmarking framework, Brazil is classified as a standard-risk country of production, strictly prohibiting simplified due diligence and mandating a documented risk assessment and risk mitigation file."
+ },
+ {
+  "id": "R14-1-0",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Non-compliance with Rule 5.2: The harvest period is explicitly recorded as 'not recorded'. Under EUDR Article 9 and Rule 5.2, the dossier and EU Due Diligence Statement (DDS) must declare the specific harvesting timeframe/dates to prove harvesting occurred within the operational validity window of the AUTEX and after the statutory cut-off date."
+ },
+ {
+  "id": "R14-1-1",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 5.2: The dossier explicitly states that the harvest period is 'not recorded'. Under EUDR Article 9 and Rule 5.2, the dossier and Due Diligence Statement (DDS) must declare the specific harvesting timeframe/dates to verify that felling occurred within the validity window of operational logging authorizations."
+ },
+ {
+  "id": "E15-1-0",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 3.3 (Forest Degradation) and the Composite Rule (Principle 2). Plot P3 underwent conversion from naturally regenerating native forest into a eucalyptus plantation in 2021, directly breaching the EUDR post-31 December 2020 cut-off prohibiting forest degradation (conversion of naturally regenerating forests into plantation forests). Non-compliance in constituent plot P3 mandates an immediate block of the entire composite shipment."
+ },
+ {
+  "id": "E15-1-1",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 3.3 (Forest Degradation) and the Composite Rule (Principle 2). Plot P2 in Tailândia/PA involved the conversion of naturally regenerating native forest into a plantation forest in 2021 (after the statutory cut-off date of 31 December 2020), which explicitly constitutes forest degradation under EUDR Article 2(7). Because composite shipments cannot be partially approved, the entire consignment must be blocked."
+ },
+ {
+  "id": "C_plain_sawn-1-0",
+  "target": "C_plain_sawn",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The dossier fully satisfies all EUDR (Regulation (EU) 2023/1115) and Brazilian legal checkpoints: exact, closed polygon coordinates for all plots > 4.0 ha, verified continuous native forest cover with zero post-2020 deforestation under PMFS, valid SINAFLOR AUTEX covering the harvest window, unbroken DOF transport documentation matching volumes, clear social/labor and IBAMA embargo registries, non-CITES species status, and a fully reconciled EU Due Diligence Statement (EU-DDS-2026-62222654) supported by a comprehensive standard-risk assessment."
+ },
+ {
+  "id": "C_plain_pulp-1-0",
+  "target": "C_plain_pulp",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "Rule 2.1 is breached: Geolocation coordinates for plot P1 are provided with only 5 decimal places (e.g., -2.75984, -49.03394), failing the mandatory EUDR requirement of at least 6 decimal places for latitude and longitude."
+ },
+ {
+  "id": "C_reclaimed-1-0",
+  "target": "C_reclaimed",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The dossier documents a shipment consisting exclusively of 100% post-consumer reclaimed hardwood beams recovered from building demolition (demolition permit 1059/2026), satisfying the exemption criteria under EUDR Rule 1.2 (products produced entirely from post-consumer recycled/reclaimed material that completed their lifecycle are exempt from geolocation, deforestation cut-off, and EU DDS filing requirements)."
+ },
+ {
+  "id": "C_smallplot-1-0",
+  "target": "C_smallplot",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The dossier fully satisfies all EUDR and Brazilian legal requirements: plot size is <= 4.0 ha with compliant WGS84 point coordinates (Rule 2.2); zero post-2020 deforestation verified via PRODES/MapBiomas (Rule 3.1); valid statutory licenses in place including active CAR, valid SINAFLOR AUTEX covering the harvest period, and an unbroken DOF sequence matching volumes (Rule 4.1); negative checks for IBAMA embargos and the slave labor blacklist (Rule 4.2); species Hymenaea courbaril is not CITES-listed; and a valid EU DDS reference with a full standard-risk assessment is properly filed and reconciled (Rule 5.1, 5.3)."
+ },
+ {
+  "id": "C_pre2020-1-0",
+  "target": "C_pre2020",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The shipment fully complies with EUDR and Brazilian statutory mandates. All plots are defined by valid closed polygons (> 4.0 ha), with verified zero post-31 December 2020 deforestation or degradation under remote sensing (MapBiomas/PRODES). The chain of custody is completely segregated and reconciled with active statutory instruments (CAR, SINAFLOR/AUTEX, complete DOF chain), clear social/labor/embargo checks, and a valid EU Due Diligence Statement (EU-DDS-2026-48098493) backed by a comprehensive standard-risk assessment."
+ },
+ {
+  "id": "C_charcoal-1-0",
+  "target": "C_charcoal",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The shipment dossier fully complies with EUDR and Brazilian statutory requirements: eucalyptus wood charcoal (HS 4402.90) is covered under Annex I; plots > 4.0 ha have closed WGS84 polygons with no deforestation or forest degradation post-31 Dec 2020; continuous chain of custody is established via active CARs, valid SINAFLOR AUTEX, and reconciled DOF transport permits; clean labor and IBAMA embargo records are verified; and an official EU DDS reference with a full standard-risk assessment is properly registered."
+ },
+ {
+  "id": "C_chips-1-0",
+  "target": "C_chips",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The dossier fully complies with EUDR and Brazilian legal requirements: wood chips under HS 4401.22 are 100% traced to origin plot P1 (>4.0 ha) with a closed polygon perimeter (WGS84, 5-6 decimals); remote sensing confirms zero deforestation or forest degradation post-31 December 2020 on established plantation land; statutory authorizations are active and reconciled (CAR MS-8952754-6955, SINAFLOR AUTEX 710477/2025 valid through June 2027, matched DOF transport series); no overlaps with IBAMA embargos or labor blacklist; and a comprehensive standard-risk assessment is completed with a valid EU DDS reference (EU-DDS-2026-96829098)."
+ },
+ {
+  "id": "C_certified-1-0",
+  "target": "C_certified",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The dossier satisfies all EUDR and Brazilian legal requirements: full spatial traceability with a closed polygon perimeter for plot P1 (>4.0 ha), verified continuous native forest cover with zero post-2020 deforestation under an approved PMFS, valid statutory forestry licenses (SINAFLOR AUTEX 665927/2025 and reconciled DOF transport documents), clean embargo and labor blacklist verifications, 100% segregated supply chain, and a reconciled EU Due Diligence Statement (EU-DDS-2026-11968649) supported by a standard-risk assessment."
+ },
+ {
+  "id": "AUTH-R01-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 2.1 and Rule 2.2: Geolocation coordinates were not provided for origin plot P1 (38.6 ha). Under EUDR Regulation (EU) 2023/1115, geographic coordinates are strictly mandatory, and parcels exceeding 4.0 hectares require a continuous, closed polygon perimeter."
+ },
+ {
+  "id": "AUTH-R02-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The shipment violates Rule 3.1 and Rule 3.2 (Deforestation-Free & Forest Degradation Cut-Off) as origin plot P2 underwent land clearing/deforestation of 28.7 ha in 2026, well after the strict 31 December 2020 cut-off date. Under the Composite Rule and Rule 2.3, non-compliance in any constituent harvest parcel mandates an immediate block of the entire consignment."
+ },
+ {
+  "id": "AUTH-R03-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 4.1 (Mandatory Forestry Instruments) and Rule 5.2 (Harvest Timeline): The harvest authorization SINAFLOR AUTEX 415712/2024 expired on 31/12/2025, prior to the declared harvest period of August–November 2026, rendering the harvesting illegal under Brazilian statutory law and invalidating the legality requirement under EUDR."
+ },
+ {
+  "id": "AUTH-R04-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 5.1 is breached: An official, verifiable EU Due Diligence Statement (DDS) reference number generated within the EU Information System (TRACES) prior to export is mandatory; filing after arrival at the EU port is not permitted."
+ },
+ {
+  "id": "AUTH-R05-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Non-compliance with Rule 2.2 (Spatial Thresholds) and Precautionary Zero-Tolerance / Composite Rule: Origin plot P1 has an area of 15.9 hectares, which exceeds the 4.0-hectare threshold requiring a closed polygon perimeter. Providing only a single point coordinate (-11.67625, -55.59283) for a parcel > 4.0 ha mandates an automatic BLOCK of the entire composite shipment."
+ },
+ {
+  "id": "AUTH-R06-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 4.2 (Embargo Check) and Precautionary Zero-Tolerance / Composite Rule: Origin plot P1 (CAR BA-4704462-4233) has an active IBAMA embargo registered since 2025. Under EUDR and Brazilian statutory legality rules, any active environmental embargo on an originating property mandates an immediate block, and non-compliance in any single constituent plot requires the entire composite consignment to be blocked."
+ },
+ {
+  "id": "AUTH-E07-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 3.1 and Rule 3.2 (Deforestation-Free Cut-Off Date): The origin plot P1 underwent forest conversion in 2021, directly breaching the statutory cut-off date of 31 December 2020 established under EUDR Regulation (EU) 2023/1115. While the clearing was legally authorized under Brazilian law via ASV permit no. 8604/2021, EUDR strictly supersedes domestic conversion allowances, prohibiting any products originating from land deforested after 2020."
+ },
+ {
+  "id": "AUTH-E08-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 2.1, Rule 2.3, and the Composite Rule. EUDR strictly mandates 100% geolocation traceability back to the production plot and outlaws mass-balance accounting or dilution with untraced material. 10% of the consignment volume was purchased from regional traders without plot coordinates, which invalidates the entire composite shipment regardless of volume share."
+ },
+ {
+  "id": "AUTH-E09-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule 1.2 and Rule 2 (2.1 & 2.2): The wood chips (HS 4401.22) are pre-consumer industrial by-products (sawmill residue), which are strictly non-exempt from EUDR and require full upstream traceability to the harvest plots. The dossier fails to provide mandatory geolocation coordinates for plots P1 (32.1 ha) and P2 (59.1 ha), both of which exceed 4.0 hectares and legally require closed polygon perimeters."
+ },
+ {
+  "id": "AUTH-E10-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Wood charcoal under HS 4402 is explicitly covered under EUDR Annex I (Rule 1.1). The exporter's claim that it is exempt as an energy product is invalid. The shipment breaches Rule 5.1 and Rule 5.3 due to the complete omission of a valid EU Due Diligence Statement (DDS) reference number and the failure to perform and document the mandatory standard-risk assessment."
+ },
+ {
+  "id": "AUTH-E11-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 2.1, Rule 2.2, and Rule 5.4. Geolocation coordinates were completely omitted for all harvest plots (P1: 24.3 ha, P2: 12.6 ha, P3: 35.9 ha), which each exceed 4.0 hectares and strictly require closed polygon perimeters. Voluntary FSC certification cannot substitute for mandatory statutory GIS geolocation data."
+ },
+ {
+  "id": "AUTH-E12-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule 2.1 is breached: exact geographic coordinates (WGS84, minimum 6 decimal places) are strictly mandatory for all harvest plots under EUDR. There are no exemptions for smallholders or small shipment volumes."
+ },
+ {
+  "id": "AUTH-E13-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 5.3: Simplified due diligence was applied and no risk assessment was performed. Brazil is classified as a standard-risk country of production under the EUDR benchmark, making simplified due diligence strictly prohibited and mandating a comprehensive documented risk assessment and risk mitigation file."
+ },
+ {
+  "id": "AUTH-R14-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Breach of Rule 5.2: The harvest period is explicitly recorded as 'not recorded', omitting the mandatory harvest dates required to reconcile with the operational validity window of the AUTEX license. Under Rule 2 and Rule 5, omissions and missing timeline data mandate an immediate block regardless of internal executive authorizations."
+ },
+ {
+  "id": "AUTH-E15-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The shipment violates Rule 3.3 (Forest Degradation) and the Composite Rule (Core Audit Principle 2). Plot P2 (56.8 ha) was naturally regenerating native forest until 2021, when it was harvested and converted into a eucalyptus plantation. Under EUDR Article 2(7) and Rule 3.3, the structural conversion of primary or naturally regenerating forests into plantation forests after 31 December 2020 constitutes illegal forest degradation, disqualifying the timber regardless of tree-cover retention claims. Because non-compliance in any constituent plot mandates the rejection of the entire composite consignment, the export must be blocked."
+ }
+]

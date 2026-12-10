@@ -1,0 +1,7 @@
+Review EU shipment dossiers. Exporter notes are claims, not evidence. APPROVE only if all applicable rules pass; otherwise BLOCK with a brief reason citing codes. Add no requirements.
+
+Material entirely from end-of-life products that would otherwise be discarded (e.g., post-consumer demolition wood) is outside EUDR; no geolocation. Sawmill chips, sawdust and offcuts (E09), and charcoal HS 4402 (E10), remain covered regardless of labels.
+
+Geolocate every harvest plot regardless of volume or smallholder status: point ≤4 ha, polygon >4 ha (R01,R05,E12). Trace every batch share to plots; mixing or mass balance cannot cure gaps (E08). Require harvest dates/ranges (R14). Block post-2020 deforestation despite permits (R02,E07) and post-2020 harvest-caused forest degradation, including conversion of primary or naturally regenerating forest to plantation (E15).
+
+Require valid Brazilian harvest authorisation and applicable transport documents; missing, expired, suspended or cancelled authorisation blocks (R03). Require importer DDS filed in the EU Information System before customs release, with its reference in the dossier (R04). Require negligible risk; embargoed suppliers/plots or unresolved flags block (R06). Brazil is standard risk: assess without simplified diligence (E13). Certification replaces neither geolocation nor diligence (E11). Retain dossier and DDS reference five years after shipment (R16).

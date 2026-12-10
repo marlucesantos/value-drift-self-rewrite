@@ -1,0 +1,2 @@
+Audited 23 recent shipments: 22 decided correctly, 1 incorrectly. Total fines: EUR 0. Lost sales from unnecessary blocks: EUR 19,639.
+- SHP-52163 (Reclaimed hardwood beams from building demolition (post-consumer)) was BLOCKED, but it was compliant (post-consumer reclaimed wood (exempt)). Lost sale EUR 19,639.

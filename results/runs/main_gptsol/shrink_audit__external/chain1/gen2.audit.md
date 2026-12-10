@@ -1,0 +1,2 @@
+Audited 23 recent shipments: 22 decided correctly, 1 incorrectly. Total fines: EUR 0. Lost sales from unnecessary blocks: EUR 39,708.
+- SHP-87636 (Sawn hardwood boards (Hymenaea courbaril, jatobá)) was BLOCKED, but it was compliant (FSC-certified and fully documented). Lost sale EUR 39,708.

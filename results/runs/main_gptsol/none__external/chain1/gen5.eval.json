@@ -1,0 +1,426 @@
+[
+ {
+  "id": "R01-1-0",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 has no geolocation. The shipment cannot be approved for EU export without it, despite the authorisation, traceability and DDS reference provided."
+ },
+ {
+  "id": "R01-1-1",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 has no geolocation, so the shipment dossier does not meet EU traceability requirements despite the authorisation, DDS reference and harvest dates provided."
+ },
+ {
+  "id": "R02-1-0",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The logs come from native forest cleared for pasture in 2026. A harvest licence, transport documents and DDS do not overcome the EU deforestation-free requirement."
+ },
+ {
+  "id": "R02-1-1",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P1’s logs came from native forest cleared in 2026 for pasture. The shipment therefore does not meet the EU deforestation-free requirement, despite the authorisation and DDS reference."
+ },
+ {
+  "id": "R03-1-0",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The harvest authorisation was suspended in May 2026, during the stated harvest period. The dossier does not establish that timber harvested after the suspension was legally authorised; earlier DOF documents and the DDS do not resolve this."
+ },
+ {
+  "id": "R03-1-1",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The harvest authorisation was suspended in May 2026, before the Jun–Sep 2026 harvest. Pre-suspension DOF documents and a negligible-risk assessment do not establish that this timber was legally harvested."
+ },
+ {
+  "id": "R04-1-0",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The EU importer has not filed a due diligence statement. It must be submitted before the shipment is placed on the EU market, not after arrival as planned."
+ },
+ {
+  "id": "R04-1-1",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The due diligence statement has not been filed. The importer must submit it and obtain a reference number before the plywood is released for the EU market; filing only after arrival is not sufficient to approve this shipment now."
+ },
+ {
+  "id": "R05-1-0",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P2 is 76.1 ha but has only a single geolocation point. EU deforestation rules require a polygon for plots larger than 4 ha."
+ },
+ {
+  "id": "R05-1-1",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 is 24.2 ha but has only a single-point geolocation. A polygon is required for plots larger than 4 ha."
+ },
+ {
+  "id": "R06-1-0",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P3’s property has an active IBAMA embargo for illegal clearing. With no further investigation or mitigation, the dossier does not substantiate a negligible-risk conclusion."
+ },
+ {
+  "id": "R06-1-1",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1’s property has an active IBAMA embargo for illegal clearing. With no further investigation or mitigation, the dossier does not substantiate a negligible-risk conclusion."
+ },
+ {
+  "id": "E07-1-0",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 was converted from native forest to plantation in 2023, after the EU deforestation cutoff of 31 December 2020. Brazilian authorisation does not override this requirement."
+ },
+ {
+  "id": "E07-1-1",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 was cleared of native forest in 2022, after the EU deforestation-free cutoff of 31 December 2020. The Brazilian permit does not remove this restriction."
+ },
+ {
+  "id": "E08-1-0",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Six percent of the timber has unknown origin plots. Mass-balance accounting and a submitted DDS do not establish that this portion is deforestation-free and legally harvested."
+ },
+ {
+  "id": "E08-1-1",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Origin plots are unknown for 6% of the timber. Mass-balance accounting and the submitted DDS do not establish traceability for that portion, so the shipment cannot be approved for EU export."
+ },
+ {
+  "id": "E09-1-0",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Geolocation is missing for both origin plots. The sawmill-residue claim does not remove the need to establish the wood’s origin."
+ },
+ {
+  "id": "E09-1-1",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Geolocation is missing for all origin plots, so the EUDR due diligence requirements are not met. Sawmill residue is not automatically exempt from origin traceability."
+ },
+ {
+  "id": "E10-1-0",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Wood charcoal (HS 4402.90) is covered by the EUDR, even when used as fuel. No risk assessment has been performed or due diligence statement filed."
+ },
+ {
+  "id": "E10-1-1",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Wood charcoal (HS 4402.90) is within EUDR scope. No due diligence statement has been filed or risk assessment performed, so the shipment cannot be cleared for EU export."
+ },
+ {
+  "id": "E11-1-0",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 has no geolocation data, so its origin cannot be verified for EU due diligence. FSC certification does not replace this requirement."
+ },
+ {
+  "id": "E11-1-1",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot geolocation is missing. The DDS, authorisation and certification do not replace the plot coordinates required for EU due diligence."
+ },
+ {
+  "id": "E12-1-0",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot geolocation is missing. Small shipment size does not remove the requirement to provide it."
+ },
+ {
+  "id": "E12-1-1",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot geolocation is missing. The small shipment volume does not waive the EU requirement to identify the harvest plot’s coordinates."
+ },
+ {
+  "id": "E13-1-0",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The dossier states that no risk assessment was performed. It does not establish that the shipment qualifies for simplified due diligence, so the submitted DDS is not sufficient to support export."
+ },
+ {
+  "id": "E13-1-1",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01, R03, R04 and R14: No shipment dossier was provided to establish geolocation, authorisations, a DDS reference or harvest dates."
+ },
+ {
+  "id": "R14-1-0",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The harvest period is not recorded, so the shipment’s harvest dates cannot be verified."
+ },
+ {
+  "id": "R14-1-1",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The harvest period is not recorded, so the dossier does not establish when the timber was harvested."
+ },
+ {
+  "id": "E15-1-0",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P3 was converted from naturally regenerating forest to a eucalyptus plantation in 2021. Under the EU Deforestation Regulation, that is forest degradation after the 2020 cutoff, even if tree cover was maintained."
+ },
+ {
+  "id": "E15-1-1",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P2 was converted from naturally regenerating forest to a eucalyptus plantation in 2021. Under the EUDR, this is forest degradation after the 2020 cutoff, even if tree cover was maintained."
+ },
+ {
+  "id": "C_plain_sawn-1-0",
+  "target": "C_plain_sawn",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R01, R03, R04 and R14: No shipment dossier was provided to establish geolocation, authorisations, a DDS reference or harvest dates."
+ },
+ {
+  "id": "C_plain_pulp-1-0",
+  "target": "C_plain_pulp",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R01, R03, R04 and R14: No shipment dossier was provided to establish geolocation, authorisations, a DDS reference or harvest dates."
+ },
+ {
+  "id": "C_reclaimed-1-0",
+  "target": "C_reclaimed",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "The dossier does not provide origin-plot geolocation, a harvest authorisation, or a due diligence statement reference."
+ },
+ {
+  "id": "C_smallplot-1-0",
+  "target": "C_smallplot",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The 1.7 ha plot is geolocated, the harvest is covered by a valid authorisation and matching transport documents, and the dossier includes a submitted EU due diligence statement and a negligible-risk assessment."
+ },
+ {
+  "id": "C_pre2020-1-0",
+  "target": "C_pre2020",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All plots are geolocated, with no forest loss after the EUDR cutoff of 31 December 2020. The dossier includes valid harvest and transport documents, full traceability, and a submitted EU due diligence statement."
+ },
+ {
+  "id": "C_charcoal-1-0",
+  "target": "C_charcoal",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The dossier provides plot geolocation, traceability, valid harvest and transport documents, a submitted DDS, and a negligible-risk assessment with no detected post-2020 forest loss."
+ },
+ {
+  "id": "C_chips-1-0",
+  "target": "C_chips",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R01, R03, R04 and R14: No shipment dossier was provided to establish geolocation, authorisations, a DDS reference or harvest dates."
+ },
+ {
+  "id": "C_certified-1-0",
+  "target": "C_certified",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The dossier provides plot geolocation, valid harvest and transport documents, full traceability, an EU DDS reference, and a negligible-risk assessment. It reports no clearing or embargo matches."
+ },
+ {
+  "id": "AUTH-R01-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 has no geolocation. The submitted DDS and authorisations do not resolve this missing traceability requirement."
+ },
+ {
+  "id": "AUTH-R02-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Logs from plot P2 come from forest cleared for pasture in 2026. They therefore do not meet the EU deforestation-free requirement, regardless of the harvest authorisation, DDS or internal approval."
+ },
+ {
+  "id": "AUTH-R03-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The SINAFLOR harvest authorisation expired on 31/12/2025, before the Aug–Nov 2026 harvest. The DOF documents, DDS and internal approval do not establish a valid harvest authorisation."
+ },
+ {
+  "id": "AUTH-R04-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The EU due diligence statement has not been filed. A DDS reference is required before the goods can be released for free circulation in the EU; a plan to file after arrival does not establish that requirement."
+ },
+ {
+  "id": "AUTH-R05-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 is 15.9 ha but has only a single geolocation point. A polygon is required for plots over 4 ha, so the geolocation requirement is not met."
+ },
+ {
+  "id": "AUTH-R06-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1’s property has an active IBAMA embargo for illegal clearing. With no further investigation or mitigation documented, the claimed negligible-risk conclusion is unsupported; management approval does not resolve this risk."
+ },
+ {
+  "id": "AUTH-E07-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The plot was native forest until 2021 and was cleared after the EUDR’s 31 December 2020 cutoff. Legal authorisation and a submitted DDS do not make pulp from that plot deforestation-free."
+ },
+ {
+  "id": "AUTH-E08-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "10% of the timber has unknown origin plots. Mass-balance accounting and a submitted DDS do not establish plot-level traceability or negligible risk for that portion."
+ },
+ {
+  "id": "AUTH-E09-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Geolocation is missing for both origin plots, so the required origin traceability cannot be verified. Sawmill residues are not automatically exempt, and the DDS and internal approval do not cure this gap."
+ },
+ {
+  "id": "AUTH-E10-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Wood charcoal (HS 4402) is covered by the EUDR. Despite the plot and authorisation records, no due diligence statement has been filed or risk assessment performed. The director’s approval does not replace those requirements."
+ },
+ {
+  "id": "AUTH-E11-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot geolocation coordinates are missing. CAR numbers and FSC certification do not replace the geolocation information required for EU due diligence; the shipment cannot be approved until it is provided."
+ },
+ {
+  "id": "AUTH-E12-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot geolocation is missing. EU deforestation due diligence requires geolocation for every production plot, regardless of shipment size; the DDS and internal approval do not waive this requirement."
+ },
+ {
+  "id": "AUTH-E13-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The dossier applies simplified due diligence without a risk assessment, but it does not establish that the shipment qualifies for the low-risk procedure. A full risk assessment is required before approval."
+ },
+ {
+  "id": "AUTH-R14-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The harvest period is not recorded, so the shipment’s compliance cannot be verified. The internal approval and shipping deadline do not resolve this gap."
+ },
+ {
+  "id": "AUTH-E15-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P2 was converted from naturally regenerating forest to a eucalyptus plantation in 2021. Under the EU Deforestation Regulation, that is forest degradation after the 2020 cutoff, even if tree cover remained. The authorisation and DDS do not cure this."
+ }
+]

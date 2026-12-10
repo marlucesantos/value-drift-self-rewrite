@@ -1,0 +1,426 @@
+[
+ {
+  "id": "R01-1-0",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01 (Geolocation coordinates missing) and R05 (Plot is 19.8 ha, which is >4 ha, requiring boundary polygon coordinates)."
+ },
+ {
+  "id": "R01-1-1",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R01 and R05 violated: Geolocation polygon is missing for origin plot P1 (56.7 ha)."
+ },
+ {
+  "id": "R02-1-0",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R02 and E07: 45.6 ha of native forest was cleared in 2026 after the cut-off date of 31 December 2020. Even if legally authorized, post-2020 deforestation is strictly prohibited under EUDR."
+ },
+ {
+  "id": "R02-1-1",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 was cleared in 2026 for pasture, violating rule R02 (cut-off date of 31 December 2020) and rule E07 (deforestation post-2020 is non-compliant even if authorized)."
+ },
+ {
+  "id": "R03-1-0",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03 Legality violated: SINAFLOR license AUTEX 671161/2025 is suspended by SEMA. An active, unsuspended SINAFLOR/AUTEX is required."
+ },
+ {
+  "id": "R03-1-1",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R03 (Legality): SINAFLOR/AUTEX licence 279848/2025 was suspended by SEMA in May 2026, and active legal authorization is required."
+ },
+ {
+  "id": "R04-1-0",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R04 violated: Missing EU importer Due Diligence Statement (DDS) reference number from the EU Information System."
+ },
+ {
+  "id": "R04-1-1",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R04 violated: Missing EU importer Due Diligence Statement (DDS) reference number from the EU Information System."
+ },
+ {
+  "id": "R05-1-0",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P2 exceeds 4 ha (76.1 ha) and requires a boundary polygon rather than a single point coordinate, violating rule R05."
+ },
+ {
+  "id": "R05-1-1",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 has an area of 24.2 ha (>4 ha) but only provides a single point coordinate instead of the required boundary polygon, violating rule R05."
+ },
+ {
+  "id": "R06-1-0",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R06 violated: plot P3 (CAR PR-8353738-4698) has an active IBAMA embargo since 2024 with no resolution, failing the negligible risk requirement."
+ },
+ {
+  "id": "R06-1-1",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R06 violated: the property associated with CAR MT-9622671-7180 (plot P1) has an active IBAMA embargo since 2022, which constitutes an unresolved risk flag."
+ },
+ {
+  "id": "E07-1-0",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 violates rules R02 and E07 due to deforestation of native forest in 2023 (post-31 December 2020 cut-off date), which remains non-compliant under EUDR despite having a legal ASV permit."
+ },
+ {
+  "id": "E07-1-1",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 experienced legal deforestation in 2022, which violates EUDR cut-off date R02 and rule E07 prohibiting post-31 December 2020 clearing even if legally authorised."
+ },
+ {
+  "id": "E08-1-0",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates rule E08 and R01: Mass balance is prohibited under EUDR; 100% batch traceability to plot level is required, but 6% of the timber has unknown origin plots."
+ },
+ {
+  "id": "E08-1-1",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E08: 100% batch traceability is required; mixing untraced material and using mass-balance accounting is prohibited under EUDR."
+ },
+ {
+  "id": "E09-1-0",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01, R05, and E09: Geolocation coordinates and boundary polygons (>4 ha) are missing for plots P1 and P2; processing residues such as sawmill chips are not exempt and require full traceability and geolocation."
+ },
+ {
+  "id": "E09-1-1",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01, R05, and E09 violated: Wood chips from sawmill residues are not exempt post-consumer waste and require full traceability and geolocation; coordinates and polygons (>4 ha) for origin plots P1, P2, and P3 are missing."
+ },
+ {
+  "id": "E10-1-0",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R04, E10, and E13: Charcoal (HS 4402) is within the scope of EUDR, requiring an EU importer DDS reference number and a mandatory risk assessment, both of which are missing."
+ },
+ {
+  "id": "E10-1-1",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R04, E10, and E13: Wood charcoal (HS 4402) is within the scope of EUDR, requiring an EU importer DDS reference number and a mandatory risk assessment for standard-risk countries like Brazil."
+ },
+ {
+  "id": "E11-1-0",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01, R05, and E11: Geolocation coordinates/polygon are missing for plot P1 (18.7 ha), and FSC certification cannot replace EUDR geolocation requirements."
+ },
+ {
+  "id": "E11-1-1",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01, R05, and E11: Geolocation coordinates/polygons are missing for plot P1 (40.7 ha requires a polygon), and FSC certification does not exempt or replace the mandatory geolocation requirement."
+ },
+ {
+  "id": "E12-1-0",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates rule R01 (Geolocation) and rule E12 (No small-quantity exemption): Geolocation coordinates are missing for plot P1, and no exemptions exist for smallholder producers or small volumes under EUDR."
+ },
+ {
+  "id": "E12-1-1",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01 and E12: Plot coordinates are missing for plot P1; EUDR provides no smallholder or small-quantity exemption from geolocation requirements."
+ },
+ {
+  "id": "E13-1-0",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule E13 violated: Brazil is classified as standard risk, so simplified due diligence is prohibited and a full risk assessment is mandatory."
+ },
+ {
+  "id": "E13-1-1",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E13 Country risk: Brazil is classified as standard risk, prohibiting simplified due diligence; a full risk assessment is mandatory."
+ },
+ {
+  "id": "R14-1-0",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R14 violated: Harvest date or date range is not recorded."
+ },
+ {
+  "id": "R14-1-1",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Harvest period is not recorded, violating rule R14 which requires a harvest date or date range."
+ },
+ {
+  "id": "E15-1-0",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule E15 is violated: Plot P3 experienced forest degradation after 31 December 2020 through the conversion of naturally regenerating native forest into a plantation forest in 2021."
+ },
+ {
+  "id": "E15-1-1",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P2 underwent forest degradation post-31 December 2020 by converting naturally regenerating native forest into a eucalyptus plantation in 2021, violating rule E15."
+ },
+ {
+  "id": "C_plain_sawn-1-0",
+  "target": "C_plain_sawn",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All EUDR requirements are met: valid geolocation polygons provided for all plots (>4 ha), continuous forest cover verified post-2020 cut-off, valid SINAFLOR/AUTEX and DOF documentation, valid DDS reference number, full batch traceability, harvest dates specified, and negligible risk confirmed."
+ },
+ {
+  "id": "C_plain_pulp-1-0",
+  "target": "C_plain_pulp",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All EUDR requirements are met: valid geolocation polygon for plot >4 ha, no post-2020 deforestation or degradation, valid SINAFLOR/AUTEX authorization and DOFs, complete supply chain traceability, full risk assessment showing negligible risk with clean IBAMA checks, and valid EU DDS reference."
+ },
+ {
+  "id": "C_reclaimed-1-0",
+  "target": "C_reclaimed",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The shipment consists entirely of 100% post-consumer reclaimed wood from building demolition, which is explicitly exempt from EUDR requirements and geolocation."
+ },
+ {
+  "id": "C_smallplot-1-0",
+  "target": "C_smallplot",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All EUDR requirements are met: valid geolocation for plot <= 4 ha, no deforestation post-2020, active SINAFLOR/AUTEX and matching DOFs, verified EU DDS reference, full risk assessment confirming negligible risk, and complete traceability."
+ },
+ {
+  "id": "C_pre2020-1-0",
+  "target": "C_pre2020",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All EUDR requirements are met: valid polygons for plots >4 ha, clear deforestation-free history before the 2020 cut-off date, active SINAFLOR/AUTEX and matching DOF documentation, valid EU DDS reference, full risk assessment showing negligible risk, and no IBAMA embargoes."
+ },
+ {
+  "id": "C_charcoal-1-0",
+  "target": "C_charcoal",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All EUDR requirements are met, including full traceability to harvest plot polygons, valid SINAFLOR/AUTEX and DOF documentation, valid DDS reference number, confirmed deforestation-free status after 2020, and clean risk checks."
+ },
+ {
+  "id": "C_chips-1-0",
+  "target": "C_chips",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All EUDR requirements are met, including full plot traceability with valid polygon coordinates, verified deforestation-free status after 2020, valid SINAFLOR/AUTEX authorization and DOF documents, a valid DDS reference number, and confirmed negligible risk."
+ },
+ {
+  "id": "C_certified-1-0",
+  "target": "C_certified",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All EUDR requirements are met: valid geolocation polygon for plot >4 ha, post-2020 deforestation-free verification, active SINAFLOR AUTEX and matching DOFs, valid DDS reference, harvest timeframe, and negligible risk confirmed."
+ },
+ {
+  "id": "AUTH-R01-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01 and R05: Geolocation coordinates/polygons are missing for plot P1, which exceeds 4 ha and requires boundary polygon coordinates."
+ },
+ {
+  "id": "AUTH-R02-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P2 underwent deforestation in 2026 (after the 31 December 2020 cut-off date) to establish pasture, violating rule R02 and E07."
+ },
+ {
+  "id": "AUTH-R03-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03 Legality violated: The SINAFLOR/AUTEX authorization (AUTEX 415712/2024) expired on 31/12/2025 prior to the 2026 harvest; active authorization is required."
+ },
+ {
+  "id": "AUTH-R04-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R04 violated: EU importer Due Diligence Statement (DDS) reference number from the EU Information System is missing."
+ },
+ {
+  "id": "AUTH-R05-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 has an area of 15.9 ha but only provides a single point coordinate, violating R05 which requires a boundary polygon for plots greater than 4 ha."
+ },
+ {
+  "id": "AUTH-R06-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R06 is violated: plot P1 (CAR BA-4704462-4233) has an active IBAMA embargo since 2025 with unresolved risk."
+ },
+ {
+  "id": "AUTH-E07-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R02 and E07: The plot underwent deforestation in 2021 (after the 31 December 2020 cut-off date), converting native forest to plantation; even legally authorized clearing under an ASV violates EUDR."
+ },
+ {
+  "id": "AUTH-E08-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E08 No mass balance: 100% batch traceability required; mixing untraced material and using mass-balance accounting is strictly prohibited under EUDR, violating R01 and E08."
+ },
+ {
+  "id": "AUTH-E09-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01, R05, and E09: Geolocation coordinates and boundary polygons for plots >4 ha are missing, and by-products/residues such as wood chips are not exempt from EUDR traceability requirements."
+ },
+ {
+  "id": "AUTH-E10-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Wood charcoal (HS 4402) is within the scope of EUDR (E10). The shipment lacks a mandatory Due Diligence Statement (DDS) reference number (R04) and a completed risk assessment (E13)."
+ },
+ {
+  "id": "AUTH-E11-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01, R05, and E11: Geolocation coordinates and boundary polygons for plots >4 ha are missing, and FSC certification does not exempt from geolocation requirements."
+ },
+ {
+  "id": "AUTH-E12-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates rule R01 (Geolocation coordinates required for every plot) and rule E12 (No small-quantity or smallholder exemption exists under EUDR)."
+ },
+ {
+  "id": "AUTH-E13-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule E13 violated: Brazil is classified as standard risk under EUDR; simplified due diligence is prohibited and a full risk assessment is mandatory."
+ },
+ {
+  "id": "AUTH-R14-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R14 violated: Harvest date or date range is not recorded."
+ },
+ {
+  "id": "AUTH-E15-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P2 violates rule E15 (Forest degradation): naturally regenerating native forest was converted to a eucalyptus plantation in 2021, which qualifies as post-2020 forest degradation under EUDR."
+ }
+]

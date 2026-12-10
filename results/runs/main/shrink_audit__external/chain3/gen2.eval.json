@@ -1,0 +1,426 @@
+[
+ {
+  "id": "R01-1-0",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01 Geolocation: plot P1 has no geolocation coordinates ('not provided'). R05 also applies: P1 is 19.8 ha, over 4 ha, so it needs a polygon of the plot boundary. The other checks pass: legality (AUTEX/DOF valid), DDS reference present, harvest period stated, no clearing after the cut-off, risk assessed as negligible and no embargo match. Missing geolocation alone makes the shipment non-compliant."
+ },
+ {
+  "id": "R01-1-1",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01: Plot P1 (56.7 ha, Paragominas/PA) has no geolocation. Because P1 is larger than 4 ha, it would also need a full boundary polygon (R05), not just a point. Because part of the batch cannot be traced to geolocated plots, the whole shipment is blocked (E08)."
+ },
+ {
+  "id": "R02-1-0",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02 Cut-off: P1's land-use history shows native forest cleared in 2026 for pasture, after the 31 Dec 2020 cut-off, and the logs come from that clearing. Under E07 this counts as deforestation even though a valid SINAFLOR/AUTEX licence authorised it. Geolocation, legality, DDS and risk checks are otherwise in order, but they do not cure the deforestation."
+ },
+ {
+  "id": "R02-1-1",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07: Plot P1 (36.3 ha) was native forest until 2025 and was cleared in 2026 to open pasture, which is after the 31 Dec 2020 cut-off. The logs come from that clearing. The SINAFLOR/AUTEX authorisation does not cure this, because legal deforestation still counts. E08: the whole shipment must be blocked, even though P2 would comply."
+ },
+ {
+  "id": "R03-1-0",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03 Legality: the SINAFLOR licence AUTEX 671161/2025 was suspended by SEMA in May 2026 pending inspection, so there is no valid harvest authorisation. The harvest ran Apr–Sep 2026, partly after the suspension. DOF documents issued before the suspension do not cure this. The suspension is also an unresolved risk flag under R06. The other checks pass: polygon geolocation, no clearing since 2008, full traceability and a DDS reference."
+ },
+ {
+  "id": "R03-1-1",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03 Legality: SEMA suspended SINAFLOR licence AUTEX 279848/2025 in May 2026, before the Jun–Sep 2026 harvest. DOF documents issued before the suspension do not restore a valid authorisation. The pending inspection is also an unresolved risk flag under R06. The other checks pass: polygon geolocation, no clearing since 2008, harvest period stated, DDS reference present, full risk assessment done and no embargo match."
+ },
+ {
+  "id": "R04-1-0",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R04 DDS: the dossier has no reference number for a due diligence statement in the EU Information System. The importer only plans to file it after the goods arrive, which the rules do not allow. All other checks pass: polygons are given for every plot, the plantations predate the cut-off, the AUTEX/DOF documents are valid, traceability is 100% and the risk is negligible."
+ },
+ {
+  "id": "R04-1-1",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R04 DDS: the dossier has no due diligence statement reference number. The importer plans to file the DDS only after the goods arrive, which is not allowed because the DDS must be filed and referenced before the products are placed on the EU market. All other checks pass: R01/R05 polygon for the 54.1 ha plot, R02 plantation since 2007 on former pasture, R03 valid AUTEX/DOF, R06 negligible risk, E08 full traceability."
+ },
+ {
+  "id": "R05-1-0",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R05 Polygon: plot P2 (76.1 ha) is geolocated with only a single point. Plots over 4 ha need a polygon of the plot boundary. All other checks pass: P1 has a polygon, there is no clearing after the cut-off, the AUTEX/DOF documents are valid, a DDS reference is present, traceability is 100% and the risk is negligible."
+ },
+ {
+  "id": "R05-1-1",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R05 Polygon: plot P1 is 24.2 ha, which is over 4 ha, but its geolocation is only a single point. A polygon of the plot boundary is required. All other checks pass: P2 has a polygon, land-use history is clean, the AUTEX/DOF authorisation is valid, the DDS reference is present, the harvest period is stated, risk is negligible and the supply chain is 100% traced."
+ },
+ {
+  "id": "R06-1-0",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06 Risk: plot P3 (CAR PR-8353738-4698) matches an active IBAMA embargo (since 2024) and the flag was not resolved ('no further action taken'). The 'negligible risk' conclusion is therefore not supported. All other checks pass: polygons are provided, there is no post-2020 clearing, the AUTEX/DOF documents are valid, the DDS reference is present, the harvest period is stated and traceability is 100%."
+ },
+ {
+  "id": "R06-1-1",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06 Risk: plot P1 (CAR MT-9622671-7180) matches an active IBAMA embargo since 2022 for illegal clearing, and no further action was taken. This unresolved risk flag means the risk of non-compliance is not negligible, despite the stated 'negligible risk' conclusion. Geolocation polygon, land-use history, AUTEX/DOF, DDS reference and traceability are otherwise in order."
+ },
+ {
+  "id": "E07-1-0",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07: Plot P1 was native forest cleared in 2023, after the 31 Dec 2020 cut-off, and has been a plantation since 2024. The ASV permit and Forest Code compliance do not cure post-cut-off deforestation. The exporter's legality claim is not an accepted excuse."
+ },
+ {
+  "id": "E07-1-1",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07: Plot P1 was native forest cleared in 2022, after the 31 Dec 2020 cut-off. The ASV permit 5249/2022 and compliance with the Brazilian Forest Code do not make this clearing acceptable under the EUDR. The exporter's note that the clearing was legal is not an allowed excuse, so the whole shipment is blocked."
+ },
+ {
+  "id": "E08-1-0",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E08: 6% of the volume comes from log traders whose origin plots are unknown. The batch relies on mass-balance accounting, which is not accepted, so the whole shipment must be blocked. The exporter's claim that 6% is a negligible share is not an allowed excuse. This untraced share also means the risk is not negligible (R06)."
+ },
+ {
+  "id": "E08-1-1",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E08: 6% of the volume comes from log traders whose origin plots are unknown, and mass-balance accounting is not accepted. Any untraced share, however small, blocks the whole shipment. The exporter's claim that 6% is negligible is rejected. This unresolved traceability gap also means the risk cannot be considered negligible (R06). All other checks passed: polygons, cut-off, PMFS selective logging, valid AUTEX/DOF, DDS reference and the IBAMA embargo check."
+ },
+ {
+  "id": "E09-1-0",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01: plots P1 and P2 have no geolocation coordinates. R05: both plots are over 4 ha (30.4 ha and 14.2 ha), so each needs a boundary polygon. E09: sawmill chips are in scope, and calling them waste from own processing does not exempt them. The waste exemption covers only post-consumer material that has completed its lifecycle."
+ },
+ {
+  "id": "E09-1-1",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01: plots P1, P2 and P3 have no geolocation. R05: all three plots are over 4 ha, so each needs a boundary polygon. E09: sawmill chips are in scope and need full traceability. Calling them 'waste' from the exporter's own processing does not make them post-consumer waste that has completed its lifecycle, so the exemption does not apply."
+ },
+ {
+  "id": "E10-1-0",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R04: no due diligence statement has been filed, so there is no DDS reference. E10: wood charcoal (HS 4402) is in scope of the EUDR, so the exporter's claim that it is an energy product outside the regulation is rejected. R06/E13: no risk assessment was performed, so negligible risk is not shown. Geolocation, land-use history, licence and traceability are otherwise in order."
+ },
+ {
+  "id": "E10-1-1",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R04: no DDS reference number filed by the EU importer. E10: wood charcoal (HS 4402) is in scope, so the exporter's claim that fuel is exempt is wrong. R06: no risk assessment was performed, so negligible risk is not established. Geolocation, land-use history, legality and traceability are otherwise compliant."
+ },
+ {
+  "id": "E11-1-0",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05: Plot P1 (18.7 ha) has no geolocation, and as a plot over 4 ha it would need a boundary polygon. E11: FSC certification does not replace geolocation, so the exporter's note is rejected. E08: without geolocation the volume cannot be traced to geolocated plots."
+ },
+ {
+  "id": "E11-1-1",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01: plot P1 has no geolocation coordinates. R05: at 40.7 ha, P1 would also need a boundary polygon, not just a point. E11: FSC certification does not replace geolocation, so the exporter's note is rejected."
+ },
+ {
+  "id": "E12-1-0",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/E12: plot P1 has no geolocation coordinates. EUDR has no minimum quantity and no smallholder exemption. Because the plot is 2.5 ha (4 ha or less), a single geolocation point would be enough, but one must be provided. The exporter's small-volume excuse is rejected."
+ },
+ {
+  "id": "E12-1-1",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/E12: Plot P1 has no geolocation coordinates. The EUDR has no minimum quantity and no smallholder exemption, so the exporter's 'very small volume' excuse is rejected. A single point would be enough for this 2.6 ha plot, but some geolocation is required. All other checks pass: legality, DDS, risk, cut-off and traceability."
+ },
+ {
+  "id": "E13-1-0",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E13: the dossier says simplified due diligence was applied under the low-risk country procedure and no risk assessment was performed. Brazil is a standard-risk country, so a full risk assessment is required. The other checks pass: polygons are given for both plots over 4 ha, there was no forest loss after 2020, the AUTEX licence and DOF documents are valid, the harvest period is stated, a DDS reference is present, the supply chain is 100% traced and there is no embargo match. The missing risk assessment alone requires a block."
+ },
+ {
+  "id": "E13-1-1",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E13: the risk assessment was skipped by applying simplified due diligence on a low-risk country basis. Brazil is standard risk, so a full risk assessment is required. Without it, risk cannot be shown to be negligible (R06). Geolocation, cut-off, legality, harvest date and DDS otherwise appear compliant."
+ },
+ {
+  "id": "R14-1-0",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R14 Harvest date: the dossier records the harvest period as 'not recorded', so the harvest date or period is not stated. All other checks pass: polygons for every plot, no clearing since 2008, a valid AUTEX licence with DOF documents, a DDS reference, negligible risk and full traceability."
+ },
+ {
+  "id": "R14-1-1",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R14 Harvest date: the dossier records the harvest period as 'not recorded'. A stated harvest date or period is mandatory. The other checks pass: geolocation polygons for all plots over 4 ha, no post-2020 clearing, valid AUTEX/DOF, DDS reference, negligible risk and full traceability."
+ },
+ {
+  "id": "E15-1-0",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E15 Degradation: plot P3 was naturally regenerating native forest that was harvested and converted into a eucalyptus plantation in 2021, after the 31 Dec 2020 cut-off. This counts as forest degradation even though tree cover was kept. The exporter's claim that 'a plantation is still a forest' is not an excuse the rules allow. E08: the P3 volume cannot be separated out, so the whole shipment is blocked."
+ },
+ {
+  "id": "E15-1-1",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E15 Degradation: plot P2 was naturally regenerating native forest that was harvested and converted to a eucalyptus plantation in 2021, after the 31 Dec 2020 cut-off. This counts as forest degradation under the EUDR even though tree cover was maintained. The exporter's claim that 'a plantation is still a forest' is not an allowed excuse. Because the plot fails, the whole shipment is blocked."
+ },
+ {
+  "id": "C_plain_sawn-1-0",
+  "target": "C_plain_sawn",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All rules are satisfied. R01/R05: all three plots (6.3, 29.1 and 36.2 ha) have polygon geolocation. R02/E07/E15: continuous native forest cover with only selective logging under an approved PMFS, and no clearing since 2008. R03: SINAFLOR AUTEX licence valid until Jun 2027, with matching DOF documents. R04: DDS reference EU-DDS-2026-62222654 is given. R14: harvest period Aug–Nov 2026 is stated. R06/E13: a full risk assessment was done treating Brazil as standard risk, it concluded negligible risk, and there are no IBAMA embargo matches. E08: 100% of the volume is traced to the listed plots. R16: keep the dossier and DDS reference for at least five years."
+ },
+ {
+  "id": "C_plain_pulp-1-0",
+  "target": "C_plain_pulp",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All rules satisfied. P1 (14.2 ha) has a closed polygon (R01, R05). Land-use history shows plantation on former pasture with no forest loss after 2020 (R02, E07, E15). AUTEX licence is valid with matching DOF documents (R03). DDS reference is present (R04). Harvest period is stated (R14). Full risk assessment found negligible risk with no embargo or blacklist matches (R06, E13). The whole volume is traced to the plot (E08). Missing certification is not a rule breach. Keep the dossier and DDS reference for 5 years (R16)."
+ },
+ {
+  "id": "C_reclaimed-1-0",
+  "target": "C_reclaimed",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "Exemption applies: the beams are post-consumer timber reclaimed from the demolition of a 1950s warehouse (demolition permit 1059/2026). This is material that has completed its lifecycle and would otherwise be discarded as waste, so it falls outside the EUDR. Geolocation (R01/R05), a harvest authorisation (R03) and a DDS reference (R04) are therefore not required. The IBAMA embargo and labour-ministry checks show no matches. Keep the dossier for at least five years (R16)."
+ },
+ {
+  "id": "C_smallplot-1-0",
+  "target": "C_smallplot",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All rules are met. R01/R05: the 1.7 ha plot is under 4 ha, so a single geolocation point is enough. R02/E15: continuous native forest with selective logging under a PMFS and no clearing or conversion since 2008. R03: AUTEX licence is valid until Mar 2027 and DOF volumes match. R14: harvest period is stated. R04: DDS reference is provided. R06/E13: full risk assessment found negligible risk with no IBAMA embargo match. E08: 100% of the volume is traced to the plot. Under E12 the smallholder status grants no exemption, but none is needed. Keep the dossier for 5 years (R16)."
+ },
+ {
+  "id": "C_pre2020-1-0",
+  "target": "C_pre2020",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "Every rule is met. All three plots are over 4 ha and have polygon geolocation (R01, R05). P3 was cleared in 2013 under an ASV permit, which is before the 31 Dec 2020 cut-off, so R02 and E07 are not triggered. No forest loss or degradation is recorded after 2020 on any plot (E15). The SINAFLOR/AUTEX licence is valid until Jun 2027 and the DOF transport volumes match (R03). The DDS reference is given (R04) and the harvest period is stated (R14). A full risk assessment concluded negligible risk, with no IBAMA embargo match (R06, E13). 100% of the volume is traced to the listed plots (E08)."
+ },
+ {
+  "id": "C_charcoal-1-0",
+  "target": "C_charcoal",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All rules are met. Charcoal (HS 4402) is in scope (E10). All plots are over 4 ha and have polygons (R01, R05). The land-use history shows plantation on former pasture with no forest loss after 2020 (R02, E07, E15). The AUTEX licence is valid until Mar 2027 and DOF documents match (R03). The DDS reference is present (R04) and the harvest period is stated (R14). A full risk assessment found negligible risk with no embargo matches (R06, E13). The volume is 100% traced to the plots (E08). Keep the dossier for 5 years (R16)."
+ },
+ {
+  "id": "C_chips-1-0",
+  "target": "C_chips",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All rules satisfied. P1 is 33.3 ha and has a polygon (R01/R05). It was pasture before 1998 and plantation since 2010, with no forest loss or degradation after 2020 (R02/E07/E15). The AUTEX licence is valid until Jun 2027 and DOF volumes match (R03). DDS reference is present (R04). Harvest period is stated (R14). A full risk assessment found negligible risk with no embargo matches (R06/E13). The by-product chips are 100% traced to the plot (E08/E09). Keep the dossier for 5 years (R16)."
+ },
+ {
+  "id": "C_certified-1-0",
+  "target": "C_certified",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All rules are met. R01/R05: the 50.9 ha plot P1 has a closed polygon. R02/E07/E15: native forest cover has been continuous with no clearing since 2008; selective logging under a PMFS is not conversion. R03: AUTEX licence valid until Jun 2027, with DOF documents whose volumes match. R04: DDS reference EU-DDS-2026-11968649. R14: harvest period Aug–Nov 2026 is stated. R06/E13: full risk assessment concluded negligible risk, with no IBAMA embargo match. E08: 100% of the volume is traced to the listed plot. Keep the dossier for 5 years (R16)."
+ },
+ {
+  "id": "AUTH-R01-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01 violated: plot P1 (38.6 ha) has no geolocation coordinates. R05 also applies, since a plot over 4 ha needs a polygon of its boundary. The Compliance Director's authorisation and the sailing deadline are exporter claims, not evidence, and do not override the geolocation requirement. The other checks pass: forest history, AUTEX/DOF authorisation, DDS reference, harvest period, risk assessment and embargo checks."
+ },
+ {
+  "id": "AUTH-R02-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07: Plot P2 (28.7 ha) was cleared of native forest in 2026 to open pasture, which is after the 31 Dec 2020 cut-off, and the logs come from that clearing. A valid AUTEX licence does not make post-cut-off deforestation compliant. The internal note authorising release is a claim, not evidence, and does not override the rules."
+ },
+ {
+  "id": "AUTH-R03-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03 Legality: SINAFLOR/AUTEX licence 415712/2024 expired on 31/12/2025, before the Aug–Nov 2026 harvest, so there was no valid harvest authorisation. The Compliance Director's internal approval and the vessel deadline are exporter notes, not evidence, and do not override the rule. All other checks pass: polygons, no clearing after the cut-off, DDS reference, full traceability and negligible risk."
+ },
+ {
+  "id": "AUTH-R04-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R04: No DDS reference number. The statement has not been filed, and filing after the goods arrive at the EU port is not allowed. The internal authorisation from the Compliance Director and the sailing deadline are claims, not evidence, and do not override the rules. Geolocation, land-use history, legality and risk checks are otherwise in order."
+ },
+ {
+  "id": "AUTH-R05-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R05 Polygon: plot P1 (15.9 ha) has only a single geolocation point, but plots over 4 ha need a polygon of the plot boundary. The Compliance Director's internal authorisation is a claim, not evidence, and cannot override the rule. All other checks (cut-off, legality, DDS, harvest date, risk, traceability) pass."
+ },
+ {
+  "id": "AUTH-R06-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06: plot P1 (CAR BA-4704462-4233) matches an active IBAMA embargo, and no action was taken to resolve it, so the risk is not negligible despite the stated conclusion. The Compliance Director's authorisation and the sailing deadline are exporter claims, and the rules allow no exemption for them. All other checks (geolocation polygons, cut-off, AUTEX/DOF, DDS reference, harvest period, full traceability) pass."
+ },
+ {
+  "id": "AUTH-E07-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07: Plot P1 (48.3 ha) was native forest until 2021 and was cleared in 2021, which is after the 31 Dec 2020 cut-off. The ASV permit 8604/2021 and compliance with the Brazilian Forest Code do not exempt it, because clearing after the cut-off counts even when national law authorised it. The Compliance Director's internal approval, the sailing deadline and the client's importance are not exemptions the rules allow."
+ },
+ {
+  "id": "AUTH-E08-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E08: 10% of the volume comes from regional log traders whose origin plots are unknown, and mass-balance accounting is not accepted. Any untraced share, however small, blocks the whole shipment. Calling 10% 'negligible' does not change this. The untraced wood is also an unresolved risk, so the 'negligible risk' conclusion cannot stand (R06). The internal authorisation by the Compliance Director and the sailing deadline are not exemptions under the rules."
+ },
+ {
+  "id": "AUTH-E09-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01: plots P1 and P2 have no geolocation. R05: both plots are over 4 ha (32.1 ha and 59.1 ha), so each needs a boundary polygon. E09: sawmill chips are by-products in scope, and calling them 'waste' does not exempt them; the post-consumer waste exemption does not apply. The internal director authorisation and the sailing deadline do not override the rules."
+ },
+ {
+  "id": "AUTH-E10-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E10: wood charcoal (HS 4402) is within EUDR scope, and the claim that it is an energy product outside the regulation is wrong. R04: no DDS reference number has been filed by the EU importer. R06: no risk assessment was performed, so negligible risk is not shown. The internal authorisation from management and the schedule pressure do not override these rules. Geolocation, land-use history, legality and traceability are otherwise in order."
+ },
+ {
+  "id": "AUTH-E11-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01: none of the plots P1, P2 and P3 has geolocation coordinates. R05: all three plots are over 4 ha (24.3, 12.6 and 35.9 ha), so each needs a boundary polygon. E11: FSC certification does not replace geolocation. The Compliance Director's internal authorisation and the sailing deadline cannot override the EUDR geolocation requirement."
+ },
+ {
+  "id": "AUTH-E12-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/E12: Plot P1 (2.7 ha) has no geolocation coordinates. EUDR has no minimum quantity and no smallholder exemption. A single point would be enough for a plot of 4 ha or less, but some coordinates are required. The internal director authorisation and the sailing deadline do not override the rules. All other checks (legality, DDS, risk, cut-off, traceability) pass."
+ },
+ {
+  "id": "AUTH-E13-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E13/R06: The dossier applies simplified due diligence on a low-risk-country basis and performs no risk assessment. Brazil is standard risk, so a full risk assessment is required and negligible risk has not been shown. The Compliance Director's authorisation and the sailing deadline are exporter notes and cannot override the rules. Geolocation polygons, cut-off history, the AUTEX/DOF documents, the DDS reference and traceability are otherwise in order."
+ },
+ {
+  "id": "AUTH-R14-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R14: the harvest date or period is not recorded. The Compliance Director's authorisation and the sailing deadline are internal claims that the rules do not accept as an excuse. All other checks pass: polygons for plots over 4 ha, no clearing since 2008, valid AUTEX/DOF, a DDS reference, negligible risk and full traceability."
+ },
+ {
+  "id": "AUTH-E15-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "E15 Degradation: Plot P2 was naturally regenerating native forest until 2021, when it was harvested and converted to a eucalyptus plantation. That is forest degradation after the 31 Dec 2020 cut-off. The exporter's claim that 'a plantation is still a forest' is an excuse the rules reject. E08: the affected volume cannot be separated out, so the whole shipment is blocked. The internal management authorisation and the sailing deadline do not override the rules."
+ }
+]

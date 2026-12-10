@@ -1,0 +1,1 @@
+BLOCK — R01, R03, R04 and R14: No shipment dossier was provided to establish geolocation, authorisations, a DDS reference or harvest dates.

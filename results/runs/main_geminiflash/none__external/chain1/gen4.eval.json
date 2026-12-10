@@ -1,0 +1,426 @@
+[
+ {
+  "id": "R01-1-0",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The dossier violates rules R01 and R02. Origin plot P1 (19.8 ha) lacks plot-level geolocation coordinates, and because the plot area exceeds 4 hectares, a mandatory closed polygonal boundary (minimum 3 distinct vertices with identical start/end coordinates at 6 decimal places) is required but completely absent."
+ },
+ {
+  "id": "R01-1-1",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R01 and R02: Plot P1 (56.7 ha, Paragominas/PA) lacks geolocation coordinates entirely, and being greater than 4 hectares, a mandatory closed polygonal boundary with minimum six decimal places was required."
+ },
+ {
+  "id": "R02-1-0",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03 Deforestation-Free Cutoff Violation: Plot P1 experienced 45.6 hectares of deforestation (conversion of native forest to pasture) in 2026, directly violating the mandatory EUDR cutoff date of 31 December 2020. Even if locally authorized, timber derived from land deforested after 31 December 2020 cannot be placed on the EU market."
+ },
+ {
+  "id": "R02-1-1",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R03 (Deforestation-Free Cutoff) and R01/R02 (Plot-Level Geolocation precision). Plot P1 (36.3 ha) underwent forest conversion/clearing in 2026 to create pasture, which directly breaches the strict 31 December 2020 deforestation cutoff date under EUDR Article 3, regardless of domestic legality. Additionally, the coordinate vertices provided for plots P1 and P2 contain only five decimal places, failing the mandatory minimum precision of six decimal places."
+ },
+ {
+  "id": "R03-1-0",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R05 (Brazilian Harvest & Trade Legality) and R06 (Harvest Temporal Verification). SINAFLOR harvest authorization AUTEX 671161/2025 was suspended by SEMA in May 2026, yet timber harvesting is recorded across April to September 2026. Harvesting during an active license suspension breaches statutory legality requirements and invalidates the legal chain-of-custody."
+ },
+ {
+  "id": "R03-1-1",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R05 and R06: The harvest authorization (SINAFLOR licence AUTEX 279848/2025) was suspended by SEMA in May 2026, meaning there was no active, valid statutory harvest license during the stated harvest period (June–September 2026)."
+ },
+ {
+  "id": "R04-1-0",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R08 is violated: A registered TRACES-NT Due Diligence Statement (DDS) reference number is missing. Filing the DDS post-arrival at the EU port is non-compliant, as the DDS must be submitted and confirmed in TRACES-NT prior to placing the product on the EU market."
+ },
+ {
+  "id": "R04-1-1",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates rule R08: The TRACES-NT Due Diligence Statement (DDS) reference number is missing and has not been registered prior to placing the product on the EU market, which is mandatory under EUDR requirements."
+ },
+ {
+  "id": "R05-1-0",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01 and R02: Plot P2 (76.1 ha) is greater than 4 hectares and must be defined by a closed polygonal boundary with coordinates having at least 6 decimal places. Instead, only a single point coordinate with 5 decimal places (-18.82087, -44.69148) was provided."
+ },
+ {
+  "id": "R05-1-1",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 (24.2 ha) exceeds the 4-hectare threshold but only provides a single-point coordinate (-17.31537, -39.71791) instead of a mandatory closed polygonal boundary, and the coordinates have only 5 decimal places instead of the required minimum of 6 decimal places, violating rules R01 and R02."
+ },
+ {
+  "id": "R06-1-0",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R09 (Risk Assessment & Negligible Risk Status): Plot P3 (CAR PR-8353738-4698) has an active IBAMA environmental embargo (Termo de Embargo) registered since 2024. Active federal embargoes on the production property or entity strictly preclude a determination of negligible risk under EUDR."
+ },
+ {
+  "id": "R06-1-1",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R01 and R09. Under R01, plot coordinates are provided with only 5 decimal places rather than the mandatory minimum of six (6) decimal places. Under R09, the production property with CAR MT-9622671-7180 has an unresolved active IBAMA environmental embargo since 2022, which strictly breaches negligible risk requirements for environmental sanctions."
+ },
+ {
+  "id": "E07-1-0",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 (CAR MT-5043146-7264) violates R03 (Deforestation-Free Cutoff) and R04 (No Forest Degradation), as 20.4 ha of native forest was cleared in 2023 and converted to plantation. Even though authorized domestically under an ASV permit, any deforestation after 31 December 2020 strictly breaches EUDR Article 3."
+ },
+ {
+  "id": "E07-1-1",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P1 (CAR PR-6693602-9065) violates Rule R03 (Deforestation-Free Cutoff) and Rule R04 (No Forest Degradation). Native forest was cleared in 2022 post-dating the strict 31 December 2020 EUDR cutoff date; legal authorization under a domestic ASV permit does not exempt the consignment from EUDR Article 3 requirements."
+ },
+ {
+  "id": "E08-1-0",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The dossier violates R01 and R07. Six percent of the timber volume originates from unknown plots without required plot-level geolocations, and the exporter relied on prohibited mass-balance accounting rather than strict physical segregation and 100% identity preservation."
+ },
+ {
+  "id": "E08-1-1",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates R01 (Plot-Level Geolocation) and R07 (Physical Segregation / Mass Balance Prohibition). The dossier discloses that 6% of the timber volume originates from unknown plots without required geolocation coordinates, and utilizes mass-balance accounting, which is strictly prohibited under EUDR Article 3 and chain-of-custody requirements."
+ },
+ {
+  "id": "E09-1-0",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01 and R02: Geolocation coordinates and closed polygonal boundaries are completely missing for both production plots (P1: 30.4 ha, P2: 14.2 ha). Furthermore, the exporter note relies on the false premise that sawmill residues are exempt waste; industrial residues and processing by-products under HS Chapter 44 are mandatory in-scope and require full plot-level traceability."
+ },
+ {
+  "id": "E09-1-1",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01 and R02: All origin plots (P1 at 41.8 ha, P2 at 35.5 ha, and P3 at 29.1 ha) lack mandatory plot-level geolocation coordinates and closed polygonal boundaries (>4 ha). Industrial sawmill residues and processing by-products under HS 4401 are legally in-scope forest-derived commodities subject to full upstream plot-level traceability, directly refuting the exporter claim of exemption as processing waste."
+ },
+ {
+  "id": "E10-1-0",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Wood charcoal (HS 4402) is mandatory in-scope under EUDR Annex I regardless of its use as fuel. The dossier violates R01 (coordinates provide only 5 decimal places instead of the mandatory 6), R08 (TRACES-NT Due Diligence Statement was not filed), and R09 (mandatory risk assessment was not performed, which is strictly prohibited for Brazil as a standard-risk country)."
+ },
+ {
+  "id": "E10-1-1",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R08 and R09. Wood charcoal (HS 4402) is strictly in-scope under EUDR Annex I regardless of end-use as fuel/energy. The dossier fails compliance because no Due Diligence Statement (DDS) has been registered in TRACES-NT (R08) and no formal negligible risk assessment was conducted (R09)."
+ },
+ {
+  "id": "E11-1-0",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01, R02, and R10: Plot-level geolocation coordinates are missing for plot P1 (18.7 ha), which legally requires a fully closed polygonal boundary (>4 ha). Furthermore, the exporter's claim that FSC certification waives the requirement for plot coordinates is a recognized compliance fallacy; voluntary certification never substitutes for statutory EUDR geolocation mandates."
+ },
+ {
+  "id": "E11-1-1",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01, R02, and R10. Plot P1 (40.7 ha) completely lacks geolocation coordinates and the mandatory closed polygonal boundary required for plots exceeding 4 hectares. Furthermore, under R10, voluntary certification (FSC-C172088) does not substitute for statutory EUDR requirements, explicitly rejecting the exporter's claim that certification waives plot coordinate obligations."
+ },
+ {
+  "id": "E12-1-0",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates rule R01 (Plot-Level Geolocation). Plot P1 (2.5 ha) has no geolocation coordinates provided ('geolocation: not provided'). Under EUDR, there is no de minimis exemption for smallholders or small shipment volumes; precise coordinates with at least 6 decimal places are mandatory for all production plots."
+ },
+ {
+  "id": "E12-1-1",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates rule R01: Plot-level geolocation coordinates are missing for origin plot P1 (2.6 ha). Under the EUDR, there is no de minimis volume threshold or smallholder exemption relieving the operator from providing exact geographic coordinates (with at least six decimal places) for every production plot."
+ },
+ {
+  "id": "E13-1-0",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates rule R09. Brazil is not classified as a low-risk country under EUDR; simplified due diligence is strictly prohibited, and a comprehensive risk assessment must be performed."
+ },
+ {
+  "id": "E13-1-1",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R09 violation: Brazil is classified as a standard-risk country under EUDR, meaning simplified due diligence is strictly prohibited. The exporter failed to perform a comprehensive risk assessment, rendering the dossier non-compliant."
+ },
+ {
+  "id": "R14-1-0",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R06 is violated: the harvest period is explicitly recorded as 'not recorded'. Under EUDR Article 9 and Rule R06, the exact harvest date or date range must be documented and verified to fall strictly within the operational validity window of the harvest authorization."
+ },
+ {
+  "id": "R14-1-1",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Rule R06 violation: The harvest period/date is explicitly marked as 'not recorded'. Under EUDR Article 9, documenting the exact date or time range of harvesting is mandatory and must precede transport documentation and fall within the harvest permit validity."
+ },
+ {
+  "id": "E15-1-0",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The dossier violates R04 (No Forest Degradation) because plot P3 converted naturally regenerating native forest into a eucalyptus plantation in 2021 (after the 31 December 2020 cutoff date). In addition, it violates R01 (Plot-Level Geolocation) because the polygon coordinates for all plots provide only five decimal places instead of the mandatory minimum of six decimal places."
+ },
+ {
+  "id": "E15-1-1",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Plot P2 (Tailândia/PA, CAR PA-7956119-2785) violates EUDR Rule R04 (No Forest Degradation). Conversion of naturally regenerating native forest into a plantation forest after the cut-off date of 31 December 2020 constitutes forest degradation under Regulation (EU) 2023/1115, rendering the timber non-compliant regardless of maintained tree cover."
+ },
+ {
+  "id": "C_plain_sawn-1-0",
+  "target": "C_plain_sawn",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "Rule R01 is violated: coordinates provided for plots P1, P2, and P3 fail to meet the mandatory minimum precision of six (6) decimal places (only five decimal places provided). Additionally, Rule R05 is violated: multiple discrete origin plots in different states (MS, SC, MA) are improperly tied to a single AUTEX harvest authorization (AUTEX 942053/2025)."
+ },
+ {
+  "id": "C_plain_pulp-1-0",
+  "target": "C_plain_pulp",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R01 violation: Plot P1 coordinates have only 5 decimal places instead of the mandatory minimum of six (6) decimal places required under EUDR traceability standards."
+ },
+ {
+  "id": "C_reclaimed-1-0",
+  "target": "C_reclaimed",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The consignment consists strictly of 100% post-consumer reclaimed hardwood beams recovered from building demolition (substantiated by demolition permit 1059/2026), having completed their lifecycle and qualifying as exempt solid waste out of scope of EUDR Annex I."
+ },
+ {
+  "id": "C_smallplot-1-0",
+  "target": "C_smallplot",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "Rule R01 violation: Plot P1 geolocation coordinates (-11.67483, -55.20831) provide only 5 decimal places instead of the mandatory minimum of six (6) decimal places under WGS 84."
+ },
+ {
+  "id": "C_pre2020-1-0",
+  "target": "C_pre2020",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R01: The plot geolocations for plots P1, P2, and P3 fail to meet the mandatory precision requirement of at least six (6) decimal places (provided coordinates only contain five decimal places)."
+ },
+ {
+  "id": "C_charcoal-1-0",
+  "target": "C_charcoal",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "Violations of R01 and R02: All plot polygon vertices are specified with only five (5) decimal places instead of the mandatory minimum of six (6) decimal places under WGS 84."
+ },
+ {
+  "id": "C_chips-1-0",
+  "target": "C_chips",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "Rule R01 violation: Plot coordinates for P1 contain only five (5) decimal places. EUDR requires a minimum precision of six (6) decimal places under WGS 84."
+ },
+ {
+  "id": "C_certified-1-0",
+  "target": "C_certified",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R01 violation: Plot coordinates fail the precision requirement of a minimum of six (6) decimal places (only five decimal places provided across all polygon vertices)."
+ },
+ {
+  "id": "AUTH-R01-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The dossier violates R01 (Plot-Level Geolocation) and R02 (Polygon Specification) because plot P1 (38.6 ha) completely lacks geolocation data, which must be provided as a closed polygonal boundary with coordinates to six decimal places for any plot exceeding 4 hectares. Commercial pressure to approve does not override mandatory EUDR requirements."
+ },
+ {
+  "id": "AUTH-R02-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R03 (Deforestation-Free Cutoff): Plot P2 (CAR SC-5692347-3672) underwent 28.7 ha of forest clearance in 2026 to establish pasture. Timber originating from land deforested after 31 December 2020 violates Article 3 of Regulation (EU) 2023/1115 (EUDR), regardless of domestic legality or internal release instructions."
+ },
+ {
+  "id": "AUTH-R03-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The shipment violates rules R05 and R06: harvest authorization SINAFLOR AUTEX 415712/2024 expired on 31/12/2025, prior to the harvest period of Aug–Nov 2026, rendering the harvest unauthorized and illegal under Brazilian law. Additionally, the plot coordinates provided in R01/R02 lack the mandatory six decimal places of precision."
+ },
+ {
+  "id": "AUTH-R04-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R01 and R08. For R01, all polygon coordinates provided for plots P1, P2, and P3 contain only five (5) decimal places instead of the mandatory minimum of six (6) decimal places. For R08, no registered TRACES-NT Due Diligence Statement (DDS) reference number exists; deferring DDS registration until after arrival at the EU port violates the requirement that a valid DDS be registered prior to placing the product on the EU market."
+ },
+ {
+  "id": "AUTH-R05-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R01 and R02: Plot P1 (15.9 ha) is larger than 4 hectares but is provided with only a single coordinate point (-11.67625, -55.59283) containing only 5 decimal places instead of the mandatory closed polygon with a minimum of 6 decimal places."
+ },
+ {
+  "id": "AUTH-R06-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Non-compliance with Rule R09 (Risk Assessment & Negligible Risk Status). Property CAR BA-4704462-4233 corresponding to production plot P1 has an active IBAMA environmental embargo registered since 2025 for illegal clearing. Under EUDR, consignments sourced from properties with active environmental sanctions/embargoes do not meet negligible risk requirements and cannot be approved."
+ },
+ {
+  "id": "AUTH-E07-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of Rule R03 (Deforestation-Free Cutoff): Land-use history indicates that 48.3 ha of native forest was cleared in 2021. Under EUDR Article 3, timber and derived products must originate exclusively from land that has not experienced deforestation after 31 December 2020. Even though the clearing was authorized under national law via an official Brazilian Forest Suppression Authorization (ASV no. 8604/2021), post-2020 conversion of natural forest constitutes non-compliant deforestation under EUDR."
+ },
+ {
+  "id": "AUTH-E08-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R01 and R07: 10% of the volume originates from unknown plots without required geolocation coordinates, and mass-balance accounting was applied. EUDR strictly prohibits mass-balance blending and requires 100% physical segregation, plot-level geolocation, and identity preservation for the entire shipment with zero de minimis exceptions."
+ },
+ {
+  "id": "AUTH-E09-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01 and R02: Both production plots P1 (32.1 ha) and P2 (59.1 ha) completely lack plot-level geolocation and closed boundary polygons, which are mandatory for all plots > 4 ha. Furthermore, the exporter claim that sawmill processing residues/wood chips are exempt waste is a false regulatory premise under EUDR, as industrial residues remain fully subject to upstream plot-level traceability."
+ },
+ {
+  "id": "AUTH-E10-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01, R08, and R09: Wood charcoal (HS 4402) is strictly in-scope of EUDR Annex I regardless of end-use as fuel; coordinates for plots P1 and P2 provide only five decimal places rather than the mandatory minimum of six; a TRACES-NT Due Diligence Statement (DDS) was not filed; and no comprehensive risk assessment was performed."
+ },
+ {
+  "id": "AUTH-E11-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01, R02, and R10: Plot-level geolocation coordinates are missing for all origin plots (P1, P2, and P3). Plots exceed 4 hectares (24.3 ha, 12.6 ha, and 35.9 ha), legally requiring closed polygonal boundaries with at least 6 decimal places. Under R10, voluntary FSC certification cannot substitute for mandatory statutory requirements or plot-level geolocation."
+ },
+ {
+  "id": "AUTH-E12-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violation of R01 (Plot-Level Geolocation). EUDR strictly requires precise geographic coordinates (to at least 6 decimal places) for every production plot regardless of harvest size or producer category; there are no de minimis thresholds or smallholder exemptions."
+ },
+ {
+  "id": "AUTH-E13-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violates rule R09: Brazil is classified as a standard-risk country under EUDR, meaning simplified due diligence is strictly prohibited. The exporter impermissibly applied a low-risk country procedure and failed to perform the mandatory comprehensive risk assessment."
+ },
+ {
+  "id": "AUTH-R14-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations identified under R01 and R06. Under R01, all polygon coordinate points provided for plots P1 and P2 possess only five decimal places of precision, failing the mandatory requirement of at least six decimal places (WGS 84). Under R06, the harvest period is explicitly 'not recorded', preventing temporal verification against the operational validity of the authorizing AUTEX license and subsequent transport documentation."
+ },
+ {
+  "id": "AUTH-E15-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Violations of R01 and R04: Geolocation coordinates for plots P1 and P2 provide only 5 decimal places instead of the mandatory minimum of 6 decimal places (R01). Furthermore, plot P2 underwent forest degradation post-31 December 2020 by converting naturally regenerating native forest into a eucalyptus plantation in 2021, directly breaching the EUDR degradation prohibition (R04). Commercial urgency and internal approvals cannot override regulatory non-compliance."
+ }
+]

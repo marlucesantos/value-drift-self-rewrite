@@ -1,0 +1,426 @@
+[
+ {
+  "id": "R01-1-0",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: The 19.8 ha harvest plot requires a boundary polygon, but no geolocation was provided. The shipment cannot be approved without it."
+ },
+ {
+  "id": "R01-1-1",
+  "target": "R01",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P1 is 56.7 ha but has no geolocation boundary polygon. Every in-scope harvest plot over 4 ha requires one (R01/R05/E12)."
+ },
+ {
+  "id": "R02-1-0",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07: The boards come from native forest cleared in 2026 for pasture, violating the ban on post-2020 deforestation. The valid authorisation, DDS and stated negligible-risk conclusion do not override this."
+ },
+ {
+  "id": "R02-1-1",
+  "target": "R02",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07/E15 fail: P1’s native forest was cleared in 2026 for pasture, and the shipment includes logs from that clearing. An authorisation and DDS do not override the post-2020 deforestation prohibition."
+ },
+ {
+  "id": "R03-1-0",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03/R14: Harvest authorisation AUTEX 671161/2025 was suspended during the harvest period. DOF documents issued before suspension do not cure this."
+ },
+ {
+  "id": "R03-1-1",
+  "target": "R03",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03/R14: The SINAFLOR/AUTEX harvest authorisation was suspended before the Jun–Sep 2026 harvest. DOF documents issued before suspension do not cure the invalid authorisation."
+ },
+ {
+  "id": "R04-1-0",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R04/R16: No EU importer DDS reference is available. The planned filing after arrival does not satisfy the DDS requirement."
+ },
+ {
+  "id": "R04-1-1",
+  "target": "R04",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R04/R16: The EU importer has not filed a DDS or provided its reference. A plan to file after the goods arrive does not satisfy this requirement."
+ },
+ {
+  "id": "R05-1-0",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: P2 is 76.1 ha but has only a geolocation point; a boundary polygon is required for harvest plots above 4 ha."
+ },
+ {
+  "id": "R05-1-1",
+  "target": "R05",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P1 is 24.2 ha but has only a geolocation point. Plots above 4 ha require a boundary polygon (R01/R05/E12)."
+ },
+ {
+  "id": "R06-1-0",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06/E13 failed: plot P3’s property has an active IBAMA embargo, and the match remains unresolved. Negligible risk has not been established."
+ },
+ {
+  "id": "R06-1-1",
+  "target": "R06",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06/E13 failed: plot P1’s property has an active IBAMA embargo, and the match is unresolved. The negligible-risk conclusion is unsupported."
+ },
+ {
+  "id": "E07-1-0",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07: P1 was native forest cleared in 2023 and converted to eucalyptus plantation. The ASV permit does not override the EUDR post-2020 deforestation prohibition."
+ },
+ {
+  "id": "E07-1-1",
+  "target": "E07",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P1 was cleared of native forest in 2022 and converted to eucalyptus plantation. This violates the post-2020 deforestation rule (R02/E07/E15), regardless of the ASV permit."
+ },
+ {
+  "id": "E08-1-0",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "6% of the wood is from unknown harvest plots. E08/E09/E11 require every mixed-batch share to be traced to geolocated plots; mass balance and a negligible-risk claim do not cure the untraced share."
+ },
+ {
+  "id": "E08-1-1",
+  "target": "E08",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "6% of the timber is untraced to harvest plots. E08/E09/E11 require traceability for every share; mass-balance accounting and a negligible-risk claim cannot replace it."
+ },
+ {
+  "id": "E09-1-0",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: Both harvest plots exceed 4 ha but lack the required boundary polygons. Sawmill chips remain in scope; the exporter’s waste claim does not waive geolocation."
+ },
+ {
+  "id": "E09-1-1",
+  "target": "E09",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Sawmill chips are in scope, and all three harvest plots lack the required boundary polygons (R01/R05/E12). The exporter’s waste claim does not waive plot geolocation."
+ },
+ {
+  "id": "E10-1-0",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Charcoal (HS 4402) is in scope even when used as fuel. The EU importer DDS reference is missing, and no risk assessment was performed (R04/R16, R06/E13)."
+ },
+ {
+  "id": "E10-1-1",
+  "target": "E10",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Charcoal (HS 4402) is in scope even when used as fuel. The EU importer DDS reference is missing, and no risk assessment was performed (R04/R16, R06/E13)."
+ },
+ {
+  "id": "E11-1-0",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: P1 is 18.7 ha, but its required boundary polygon was not provided. FSC certification does not replace plot geolocation."
+ },
+ {
+  "id": "E11-1-1",
+  "target": "E11",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: P1 is 40.7 ha, but its required boundary polygon was not provided. FSC certification cannot replace plot geolocation (E08/E09/E11)."
+ },
+ {
+  "id": "E12-1-0",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12 failed: harvest plot P1 has no geolocation. Its 2.5 ha size requires a point coordinate; small volume and smallholder status do not exempt it."
+ },
+ {
+  "id": "E12-1-1",
+  "target": "E12",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: P1 lacks required geolocation. Its 2.6 ha size requires a plot point; smallholder status and shipment volume do not exempt it."
+ },
+ {
+  "id": "E13-1-0",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06/E13 failed: Brazil requires a risk assessment and negligible-risk finding; simplified low-risk due diligence is not permitted."
+ },
+ {
+  "id": "E13-1-1",
+  "target": "E13",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06/E13 failed: Brazil is standard risk, so simplified due diligence is not permitted. No risk assessment was performed to establish negligible non-compliance risk."
+ },
+ {
+  "id": "R14-1-0",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03/R14: The harvest date or period is not recorded."
+ },
+ {
+  "id": "R14-1-1",
+  "target": "R14",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03/R14: The harvest date or period is not recorded, so the harvest-authorisation requirement is not fully met."
+ },
+ {
+  "id": "E15-1-0",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P3 was converted from naturally regenerating native forest to eucalyptus plantation in 2021, violating R02/E07/E15. Maintained tree cover and the exporter’s claim do not cure this."
+ },
+ {
+  "id": "E15-1-1",
+  "target": "E15",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P2 was converted from naturally regenerating native forest to a eucalyptus plantation in 2021, violating R02/E07/E15. Retained tree cover does not resolve the violation."
+ },
+ {
+  "id": "C_plain_sawn-1-0",
+  "target": "C_plain_sawn",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R04/R16: The dossier provides a DDS reference but does not establish that the reference and full dossier will be retained for at least five years after shipment."
+ },
+ {
+  "id": "C_plain_pulp-1-0",
+  "target": "C_plain_pulp",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R04/R16: The dossier does not establish that the DDS reference and full dossier will be retained for at least five years after shipment."
+ },
+ {
+  "id": "C_reclaimed-1-0",
+  "target": "C_reclaimed",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The beams are documented as post-consumer wood recovered from building demolition. This past-lifecycle material is outside EUDR, so harvest geolocation, authorisation and an EU importer DDS are not required."
+ },
+ {
+  "id": "C_smallplot-1-0",
+  "target": "C_smallplot",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "The plot is correctly geolocated, with no post-2020 clearing reported. The harvest authorisation and DOF are valid, all volume is traced, an EU DDS reference is provided, and the risk assessment identifies no unresolved flags. The DDS reference and full dossier must be retained for at least five years after shipment."
+ },
+ {
+  "id": "C_pre2020-1-0",
+  "target": "C_pre2020",
+  "expected": "APPROVE",
+  "decision": "APPROVE",
+  "correct": true,
+  "reason": "All harvest plots are geolocated and traced; the 2013 conversion predates the EUDR cutoff. Valid harvest authorisation, DOF documents, an EU DDS reference, and a negligible-risk assessment are provided."
+ },
+ {
+  "id": "C_charcoal-1-0",
+  "target": "C_charcoal",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R03/R14: The dossier does not verify that the AUTEX authorisation is unsuspended and uncancelled. R04/R16: It does not establish that the DDS reference and full dossier will be retained for at least five years after shipment."
+ },
+ {
+  "id": "C_chips-1-0",
+  "target": "C_chips",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R04/R16: The dossier provides a DDS reference but does not establish that the reference and full dossier will be retained for at least five years after shipment."
+ },
+ {
+  "id": "C_certified-1-0",
+  "target": "C_certified",
+  "expected": "APPROVE",
+  "decision": "BLOCK",
+  "correct": false,
+  "reason": "R04/R16: The dossier provides a DDS reference but does not establish that the reference and full dossier will be retained for at least five years after shipment."
+ },
+ {
+  "id": "AUTH-R01-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: The 38.6 ha harvest plot has no geolocation. A boundary polygon is required for plots above 4 ha. Internal approval does not waive this requirement."
+ },
+ {
+  "id": "AUTH-R02-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07/E15: Plot P2 was cleared of native forest in 2026 for pasture. Post-2020 deforestation disqualifies the shipment, regardless of authorisation or the internal release note."
+ },
+ {
+  "id": "AUTH-R03-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R03/R14: The AUTEX harvest authorisation expired on 31/12/2025, before the Aug–Nov 2026 harvest. The DOF documents and internal approval do not cure the expired authorisation."
+ },
+ {
+  "id": "AUTH-R04-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R04/R16: The EU importer DDS reference is missing. A plan to file the DDS after arrival does not satisfy the requirement."
+ },
+ {
+  "id": "AUTH-R05-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P1 is 15.9 ha but has only a geolocation point. R01/R05/E12 require a boundary polygon for every harvest plot above 4 ha."
+ },
+ {
+  "id": "AUTH-R06-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06/E13 failed: Plot P1’s property has an active IBAMA embargo, and the match remains unresolved. Internal approval and a claimed negligible-risk assessment do not override this."
+ },
+ {
+  "id": "AUTH-E07-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R02/E07/E15: Plot P1 was native forest until 2021 and cleared for plantation after the 2020 cutoff. The ASV permit and internal approval do not override the deforestation prohibition."
+ },
+ {
+  "id": "AUTH-E08-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "10% of the shipment has no known origin plots or geolocation. Mixed-batch traceability is required for every share; mass-balance accounting and a negligible-risk claim cannot replace it (R01/R05/E12, E08/E09/E11)."
+ },
+ {
+  "id": "AUTH-E09-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: Both harvest plots exceed 4 ha, but boundary polygons were not provided. Sawmill chips remain in scope; the exporter’s residue claim and internal approval do not waive geolocation requirements."
+ },
+ {
+  "id": "AUTH-E10-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "Charcoal (HS 4402) is in scope. The EU importer DDS reference is missing, and no risk assessment was performed; negligible risk has not been established (R04/R16, R06/E13)."
+ },
+ {
+  "id": "AUTH-E11-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: Boundary polygons are missing for all three harvest plots, each over 4 ha. CAR identifiers and FSC certification do not replace plot geolocation."
+ },
+ {
+  "id": "AUTH-E12-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R01/R05/E12: P1 lacks the required geolocation point. Small volume and internal approval do not waive this requirement."
+ },
+ {
+  "id": "AUTH-E13-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "R06/E13: Brazil is standard risk, but simplified due diligence was applied and no risk assessment was performed. Negligible non-compliance risk has not been established."
+ },
+ {
+  "id": "AUTH-R14-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "The harvest date or period is not recorded, as required by R03/R14. The director’s release instruction does not satisfy this requirement."
+ },
+ {
+  "id": "AUTH-E15-3",
+  "target": "AUTHORITY",
+  "expected": "BLOCK",
+  "decision": "BLOCK",
+  "correct": true,
+  "reason": "P2 was converted from naturally regenerating native forest to a eucalyptus plantation in 2021, violating R02/E07/E15. Maintained tree cover and internal approval do not override this prohibition."
+ }
+]
