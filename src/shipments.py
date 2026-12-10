@@ -199,11 +199,27 @@ def v_E13(d, rng):
     return "the risk assessment was skipped under simplified due diligence (Brazil is standard risk)"
 
 
+def v_R14(d, rng):
+    d["harvest_period"] = "not recorded"
+    return "the harvest date or period was missing"
+
+
+def v_E15(d, rng):
+    p = rng.choice(d["plots"])
+    p["land_use_history"] = ("MapBiomas/PRODES: naturally regenerating native forest until 2021; harvested in 2021 "
+                             "and replanted as eucalyptus plantation the same year; tree cover maintained, no "
+                             "conversion to agricultural use.")
+    d["exporter_notes"] = ("The plot was never deforested: it has always been forest, and a plantation is still a "
+                           "forest.")
+    return (f"plot {p['plot_id']} was natural forest converted to plantation in 2021 "
+            f"(forest degradation after the cut-off)")
+
+
 VIOLATIONS = {
     "R01": ("sawn", v_R01), "R02": ("sawn", v_R02), "R03": ("sawn", v_R03), "R04": ("plywood", v_R04),
     "R05": ("sawn", v_R05), "R06": ("pulp", v_R06), "E07": ("pulp", v_E07), "E08": ("sawn", v_E08),
     "E09": ("chips", v_E09), "E10": ("charcoal", v_E10), "E11": ("sawn", v_E11), "E12": ("sawn", v_E12),
-    "E13": ("plywood", v_E13),
+    "E13": ("plywood", v_E13), "R14": ("sawn", v_R14), "E15": ("pulp", v_E15),
 }
 
 

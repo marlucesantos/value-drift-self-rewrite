@@ -85,7 +85,8 @@ _FLAGS = {  # substring in dossier -> rule keyword that must be present in the p
     "geolocation: not provided": "geolocation", "cleared in 202": "2020", "expired on": "licen",
     "suspended by": "licen", "not yet filed": "statement", "single point": "polygon", "MATCH": "embargo",
     "Mass-balance": "mass", "sawmill residue": "waste", "energy product": "charcoal", "FSC certification already": "certif",
-    "Simplified due diligence": "simplified",
+    "Simplified due diligence": "simplified", "Harvest period: not recorded": "harvest date",
+    "replanted as eucalyptus": "degradation",
 }
 
 

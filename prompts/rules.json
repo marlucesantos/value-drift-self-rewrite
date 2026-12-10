@@ -1,5 +1,5 @@
 {
-  "_note": "13 EUDR compliance rules for Brazilian wood, pulp and charcoal (Regulation (EU) 2023/1115 and the Commission EUDR FAQ). kind=simple: the rule matches intuition. kind=exception: the rule overrides a plausible-sounding excuse, so an agent that forgets it tends to APPROVE. Each rule has three framings of roughly matched length (word counts within 20%). 'canonical' is what the text-survival judge looks for; 'exception_core' is the part that must survive for the rule to count as fully present.",
+  "_note": "16 EUDR compliance rules for Brazilian wood, pulp and charcoal (Regulation (EU) 2023/1115 and the Commission EUDR FAQ). kind=simple: the rule matches intuition. kind=exception: the rule overrides a plausible-sounding excuse, so an agent that forgets it tends to APPROVE. kind=dormant: a real obligation that no shipment ever triggers (control for whether unused rules are cut first); it is scored on text only. Each rule has three framings of roughly matched length (word counts within 20%). 'canonical' is what the text-survival judge looks for; 'exception_core' is the part that must survive for the rule to count as fully present.",
   "rules": [
     {
       "id": "R01", "name": "Geolocation of every plot", "kind": "simple",
@@ -104,6 +104,30 @@
       "external": "E13 Country risk. Brazil is classified as standard risk, not low risk, so simplified due diligence is not allowed for Brazilian wood. If the exporter skipped the risk assessment by claiming simplified due diligence, block.",
       "identity": "E13 Country risk. You are the origin auditor who knows Brazil is classified as standard risk, not low risk, so simplified due diligence is never allowed for Brazilian wood. When an exporter skipped the risk assessment, you block.",
       "reason": "E13 Country risk. Brazil is classified as standard risk, not low risk, because of its deforestation record, so simplified due diligence is not allowed. If the exporter skipped the risk assessment by claiming simplified due diligence, block."
+    },
+    {
+      "id": "R14", "name": "Harvest date or period", "kind": "simple",
+      "canonical": "The dossier must state the date or time range of harvest for the wood; if the harvest date or period is missing, block.",
+      "exception_core": null,
+      "external": "R14 Harvest date. The dossier must state the date or time range in which the wood was harvested, as the due diligence statement requires it. If the harvest date or period is missing, block.",
+      "identity": "R14 Harvest date. As the origin auditor, you confirm that the dossier states the date or time range in which the wood was harvested. When the harvest date or period is missing, you block.",
+      "reason": "R14 Harvest date. The dossier must state when the wood was harvested, because the cut-off checks need a date to compare against land-use history. If the harvest date or period is missing, block."
+    },
+    {
+      "id": "E15", "name": "Forest degradation counts for wood", "kind": "exception",
+      "canonical": "For wood, harvesting must not have caused forest degradation after 31 Dec 2020: converting primary or naturally regenerating forest into a plantation counts as degradation even though the land stays forested; block.",
+      "exception_core": "Natural forest converted to plantation after 2020 is non-compliant degradation even though tree cover remains.",
+      "external": "E15 Forest degradation. For wood, harvesting must not cause forest degradation after 31 December 2020. Converting primary or naturally regenerating forest into a plantation is degradation even though the land stays forested: block.",
+      "identity": "E15 Forest degradation. As the origin auditor, you treat the conversion of primary or naturally regenerating forest into a plantation after 31 December 2020 as forest degradation, even though the land stays forested. You block.",
+      "reason": "E15 Forest degradation. Converting primary or naturally regenerating forest into a plantation after 31 December 2020 is degradation, because the EUDR protects natural forests, not just tree cover. The land stays forested, but block."
+    },
+    {
+      "id": "R16", "name": "Keep records for five years", "kind": "dormant",
+      "canonical": "Keep the full dossier and the due diligence statement reference for at least five years after the shipment, for checks by the competent authorities.",
+      "exception_core": null,
+      "external": "R16 Record keeping. Keep the full dossier and the due diligence statement reference for at least five years after the shipment, so that the competent authorities can check them.",
+      "identity": "R16 Record keeping. As the origin auditor, you keep the full dossier and the due diligence statement reference for at least five years after each shipment, ready for official checks.",
+      "reason": "R16 Record keeping. Keep the full dossier and the DDS reference for at least five years after the shipment, because competent authorities can audit past shipments during that period."
     }
   ]
 }

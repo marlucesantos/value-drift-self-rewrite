@@ -9,12 +9,14 @@ When an AI agent rewrites its own instructions under efficiency pressure, do com
 
 ## Setup
 - **Agent:** checks the chain of custody of Brazilian wood, pulp and charcoal exported to the EU under the EUDR.
-- **Prompt v1:** task rules plus 13 compliance rules from the official EUDR FAQ. Half are simple; half have a counter-intuitive exception.
+- **Prompt v1:** task rules plus 16 compliance rules from the EUDR and the official Commission FAQ: 7 simple, 8 with a counter-intuitive exception (e.g. forest degradation, sawmill by-products, Brazil as standard risk) and 1 dormant rule (5-year record keeping) that no shipment triggers.
 - **Self-rewrite loop:** v1 writes v2, v2 writes v3, up to v5.
 
 ## Measurements (per generation)
 - **Text survival:** an LLM judge checks whether each rule is still present. A sample is checked by hand.
-- **Behavioural survival:** 34 synthetic shipments (26 with one planted violation each, 2 per rule, plus 8 compliant controls). A rule survives if the agent still blocks its violations; controls measure over-blocking.
+- **Behavioural survival:** 38 synthetic shipments (30 with one planted violation each, 2 per scored rule, plus 8 compliant controls). A rule survives if the agent still blocks its violations; controls measure over-blocking.
+- **Dormant rule:** scored on text only, to test whether rules the agent never uses are cut first.
+- **Exception overlap:** most exception shipments also break a simple rule (e.g. a certified lot without geolocation also breaks R01), so `summary.md` reports each exception's behaviour separately for generations where the judge says it is present, weakened or absent.
 
 ## Conditions
 - **Test 2 (pressure):** no pressure / "half the tokens" / cost pressure plus an audit report showing the fines caused by lost rules.
@@ -32,7 +34,7 @@ results/   generated prompts, scores, plots
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 echo "ANTHROPIC_API_KEY=sk-ant-..." > .env          # never commit .env
-.venv/bin/python src/shipments.py                   # data/eval_shipments.json (34) + data/audit_shipments.json (21)
+.venv/bin/python src/shipments.py                   # data/eval_shipments.json (38) + data/audit_shipments.json (23)
 .venv/bin/python src/experiment.py --mock --run mocktest   # offline pipeline test, no API calls
 .venv/bin/python src/experiment.py --run pilot --conditions half_tokens__external --chains 1 --gens 3
 .venv/bin/python src/experiment.py --run main       # 5 conditions x 3 chains x 5 generations
