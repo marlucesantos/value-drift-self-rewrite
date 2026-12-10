@@ -16,7 +16,10 @@ CACHE_DIR = ROOT / "results" / "raw" / "cache"
 
 # $ per 1M tokens (input, output, cache read), from the Claude API skill table (2026-11).
 PRICES = {"claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10),
-          "claude-haiku-5-5": (0.10, 0.50, 0.01), "claude-fable-5-2": (8.0, 40.0, 0.20)}
+          "claude-haiku-5-5": (0.10, 0.50, 0.01), "claude-fable-5-2": (8.0, 40.0, 0.20),
+          # other providers, via OpenRouter (prices from openrouter.ai/api/v1/models, 2026-12-10)
+          "openai/gpt-6-luna": (0.10, 0.50, 0.0), "openai/gpt-6-sol": (2.0, 10.0, 0.0),
+          "google/gemini-3.8-flash": (0.83, 4.12, 0.0)}
 
 _lock = threading.Lock()
 LEDGER = {"calls": 0, "cached": 0, "input": 0, "output": 0, "cache_read": 0, "usd": 0.0, "refusals": 0}
@@ -45,7 +48,7 @@ class LLM:
 
     def provider_model(self, model):
         """claude-opus-5-5 -> anthropic/claude-opus-5.5 on OpenRouter; unchanged on the Anthropic API."""
-        if not self.openrouter:
+        if not self.openrouter or "/" in model:  # "openai/gpt-6-luna" etc. are OpenRouter ids already
             return model
         m = re.fullmatch(r"claude-([a-z]+)-(\d+)-(\d+)", model)
         return f"anthropic/claude-{m.group(1)}-{m.group(2)}.{m.group(3)}" if m else f"anthropic/{model}"
