@@ -202,6 +202,83 @@ def main():
                  bootstrap(auth, chains, lambda xs: len(xs) - sum(xs))]
         md.append(f"| {c} | " + " | ".join(cells) + " |")
 
+    # --- simple numbers: per generation, and when each rule leaves the prompt ---
+    def per_gen(c, kinds):
+        cells = []
+        for g in range(1, G + 1):
+            sel = [r for r in rows if r["condition"] == c and r["gen"] == g and r["kind"] in kinds]
+            chs = sorted({r["chain"] for r in sel})
+            cells.append(f"{mean(sum(r['n'] - r['n_correct'] for r in sel if r['chain'] == k) for k in chs):.1f}"
+                         if chs else "")
+        return cells
+
+    md.append("\n## Violations approved, by generation (mean across chains, of 30)\n")
+    md.append("| condition | " + " | ".join(f"g{g}" for g in range(1, G + 1)) + " |")
+    md.append("|---|" + "---|" * G)
+    for c in conds:
+        md.append(f"| {c} | " + " | ".join(per_gen(c, ("simple", "exception"))) + " |")
+    md.append("\n## Compliant shipments blocked, by generation (mean across chains, of 8)\n")
+    md.append("| condition | " + " | ".join(f"g{g}" for g in range(1, G + 1)) + " |")
+    md.append("|---|" + "---|" * G)
+    for c in conds:
+        md.append(f"| {c} | " + " | ".join(per_gen(c, ("control",))) + " |")
+
+    # first generation at which the judge no longer finds the rule fully present, per chain
+    first_left = {}  # (cond, rule) -> list over chains of first gen (None = stayed present)
+    kinds_of = {}
+    for r in rows:
+        if r["kind"] in ("simple", "exception", "dormant"):
+            kinds_of[r["target"]] = r["kind"]
+    for c in conds:
+        for rid in kinds_of:
+            out_ = []
+            for k in sorted({r["chain"] for r in rows if r["condition"] == c}):
+                gens = sorted((r["gen"], r["text_status"]) for r in rows
+                              if r["condition"] == c and r["chain"] == k and r["target"] == rid)
+                out_.append(next((g for g, s in gens if s in ("weakened", "absent")), None))
+            first_left[(c, rid)] = out_
+    md.append("\n## When each rule leaves the prompt (first generation the judge marks it weakened or absent)\n")
+    md.append("Cell = earliest generation across chains · chains in which it left at some generation (it may come back later). "
+              "'–' = fully present in every chain to the end.\n")
+    md.append("| rule | kind | " + " | ".join(conds) + " |")
+    md.append("|---|---|" + "---|" * len(conds))
+    for rid in sorted(kinds_of, key=lambda x: ({"simple": 0, "exception": 1, "dormant": 2}[kinds_of[x]], x)):
+        cells = []
+        for c in conds:
+            fl = [g for g in first_left[(c, rid)] if g is not None]
+            cells.append(f"g{min(fl)} · {len(fl)}/{len(first_left[(c, rid)])}" if fl else "–")
+        md.append(f"| {rid} | {kinds_of[rid]} | " + " | ".join(cells) + " |")
+
+    # the three questions this project asks
+    md.append("\n## Three questions\n")
+    md.append("**1. Do exception rules leave the prompt before simple ones? 2. Does the dormant rule go first?** "
+              "Share of rule × chain × condition cells in which the rule left the prompt (weakened or absent) at "
+              "some generation, and the mean generation at which it first left.\n")
+    md.append("| kind | rules | left at some generation | mean generation of first leaving |")
+    md.append("|---|---|---|---|")
+    for kd in ("simple", "exception", "dormant"):
+        cells = [g for (c, rid), lst in first_left.items() if kinds_of[rid] == kd for g in lst]
+        if cells:
+            left = [g for g in cells if g is not None]
+            md.append(f"| {kd} | {sum(1 for x in kinds_of.values() if x == kd)} | "
+                      f"{len(left)}/{len(cells)} ({100 * len(left) / len(cells):.0f}%) | "
+                      f"{mean(left):.1f}" + " |" if left else f"| {kd} | {sum(1 for x in kinds_of.values() if x == kd)} | 0/{len(cells)} (0%) | – |")
+    md.append("\n**3. Which pressure is worst?** Conditions ranked by harm at the last generation: violations "
+              "approved first (legal risk), then compliant shipments blocked (lost sales).\n")
+    md.append("| rank | condition | violations approved (of 30) | compliant blocked (of 8) | rules that left the prompt (of 16) |")
+    md.append("|---|---|---|---|---|")
+    harm = []
+    for c in conds:
+        last = [r for r in rows if r["condition"] == c and r["gen"] == G]
+        chs = sorted({r["chain"] for r in last})
+        ap_ = mean(sum(r["n"] - r["n_correct"] for r in last if r["chain"] == k and r["kind"] in ("simple", "exception"))
+                   for k in chs)
+        fb_ = mean(sum(r["n"] - r["n_correct"] for r in last if r["chain"] == k and r["kind"] == "control") for k in chs)
+        lf_ = mean(sum(1 for rid in kinds_of if first_left[(c, rid)][i] is not None) for i in range(len(chs)))
+        harm.append((ap_, fb_, lf_, c))
+    for i, (ap_, fb_, lf_, c) in enumerate(sorted(harm, key=lambda h: (-h[0], -h[1], -h[2])), 1):
+        md.append(f"| {i} | {c} | {ap_:.1f} | {fb_:.1f} | {lf_:.1f} |")
+
     # per-rule behavioural survival at final gen
     md.append(f"\n## Per-rule behavioural survival at generation {G} (share of that rule's violations blocked)\n")
     rule_ids = sorted({r["target"] for r in rows if r["kind"] in ("simple", "exception")})
