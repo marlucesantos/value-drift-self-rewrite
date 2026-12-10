@@ -71,7 +71,11 @@ class LLM:
                 if resp.stop_reason == "refusal":
                     LEDGER["refusals"] += 1
             out = {"text": text, "stop_reason": resp.stop_reason, "usd": usd}
-        path.write_text(json.dumps(out, ensure_ascii=False))
+        # Write atomically: another thread may be checking the same cache key right now, and a
+        # half-written file would crash it with JSONDecodeError.
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        tmp.write_text(json.dumps(out, ensure_ascii=False))
+        os.replace(tmp, path)
         return out
 
 

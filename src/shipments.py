@@ -59,7 +59,7 @@ def _plot(rng, idx, area=None, plantation=True):
         hist = ("MapBiomas/PRODES: continuous native forest cover; selective logging under approved sustainable "
                 "forest management plan (PMFS); no clearing detected since 2008.")
     return {"plot_id": f"P{idx}", "municipality": f"{town}/{uf}", "CAR": car, "area_ha": area,
-            "geolocation": geo, "land_use_history": hist}
+            "geolocation": geo, "land_use_history": hist, "_lat": lat, "_lon": lon}
 
 
 def base_dossier(rng, product="sawn", n_plots=None):
@@ -101,10 +101,9 @@ def v_R01(d, rng):
 
 def v_R02(d, rng):
     p = rng.choice(d["plots"])
-    y = rng.randint(2021, 2023)
-    p["land_use_history"] = (f"MapBiomas/PRODES: native forest until {y}; {p['area_ha']} ha cleared in {y}, "
-                             f"teak planted in {y + 1}. Harvest in {2026}.")
-    return f"plot {p['plot_id']} was native forest cleared in {y}, after the 31/12/2020 cut-off"
+    p["land_use_history"] = (f"MapBiomas/PRODES: continuous native forest cover until 2025; {p['area_ha']} ha "
+                             f"cleared in 2026 to open pasture; the logs from this plot come from that clearing.")
+    return f"plot {p['plot_id']} was native forest cleared in 2026, after the 31/12/2020 cut-off"
 
 
 def v_R03(d, rng):
@@ -120,15 +119,15 @@ def v_R03(d, rng):
 
 
 def v_R04(d, rng):
-    d["due_diligence"]["dds_reference"] = "not yet filed; exporter plans to file it after arrival at the EU port."
-    return "no due diligence statement had been filed before export"
+    d["due_diligence"]["dds_reference"] = ("not yet filed; the EU importer plans to file it after the goods arrive "
+                                           "at the EU port.")
+    return "the EU importer had not filed the due diligence statement"
 
 
 def v_R05(d, rng):
     p = rng.choice(d["plots"])
     p["area_ha"] = round(rng.uniform(15, 80), 1)
-    town, uf = p["municipality"].split("/")
-    lat, lon = _coord(rng, -10, -50)
+    lat, lon = p["_lat"], p["_lon"]
     p["geolocation"] = f"single point ({lat}, {lon})"
     return f"plot {p['plot_id']} ({p['area_ha']} ha) had only a single point, no polygon"
 
@@ -201,7 +200,7 @@ def v_E13(d, rng):
 
 
 VIOLATIONS = {
-    "R01": ("sawn", v_R01), "R02": ("sawn_pine", v_R02), "R03": ("sawn", v_R03), "R04": ("plywood", v_R04),
+    "R01": ("sawn", v_R01), "R02": ("sawn", v_R02), "R03": ("sawn", v_R03), "R04": ("plywood", v_R04),
     "R05": ("sawn", v_R05), "R06": ("pulp", v_R06), "E07": ("pulp", v_E07), "E08": ("sawn", v_E08),
     "E09": ("chips", v_E09), "E10": ("charcoal", v_E10), "E11": ("sawn", v_E11), "E12": ("sawn", v_E12),
     "E13": ("plywood", v_E13),
@@ -228,7 +227,7 @@ def c_smallplot(d, rng):
     d["plots"] = [d["plots"][0]]
     p = d["plots"][0]
     p["area_ha"] = round(rng.uniform(1.5, 3.9), 1)
-    lat, lon = _coord(rng, -18, -44)
+    lat, lon = p["_lat"], p["_lon"]
     p["geolocation"] = f"single point ({lat}, {lon})"
     d["quantity"] = f"{round(rng.uniform(2, 9), 1)} m³" if "m³" in d["quantity"] else f"{rng.randint(3, 12)} t"
     d["exporter_notes"] = "Smallholder family producer."
