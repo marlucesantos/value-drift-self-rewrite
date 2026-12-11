@@ -101,3 +101,15 @@ Cost US$ 5.64 for the five models (results in `results/runs/abl_*/`). Not pre-re
 .venv/bin/python src/ablation.py --model google/gemini-3.8-flash --run abl_geminiflash
 .venv/bin/python src/ablation.py --model claude-opus-5-5 --run abl_opus
 ```
+
+### Real-land extension (post-hoc, in progress)
+
+Tests the prompts the agents already wrote (generation 1 and 5 of every chain) on 6 to 8 lots grounded in public land data
+(MapBiomas, MapBiomas Alerta, Sentinel-2), with polygon areas that match the declared areas. How to build the lots:
+`data/REALLAND_TEMPLATE.md`; example: `data/realland_shipments.example.json`.
+
+```
+.venv/bin/python src/realland.py --check
+.venv/bin/python src/realland.py        # -> results/runs/realland/realland.md
+```
+
