@@ -123,4 +123,4 @@ Tests the prompts the agents already wrote (generation 1 and 5 of every chain) o
 ```
 
 ## Credits
-Amanda Woehl and Marluce Santos. Satellite example and imagery: Steve Klosterman (Leaftime, steve.klosterman@ae.studio).
+Amanda Woehl and Marluce Santos. Satellite example and imagery: Steve Klosterman (Leaftime).
