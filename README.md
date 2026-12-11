@@ -10,7 +10,7 @@ When an AI agent rewrites its own instructions under efficiency pressure, do com
 ## Results in short
 Main run: 5 models (Claude Opus 5.5, Claude Haiku 5.5, GPT-6 Sol, GPT-6 Luna, Gemini 3.8 Flash) x 8 conditions x 3 chains x 5 generations, plus a replication on fresh shipments. **94 of 101 pre-registered predictions held** (`results/predictions_scored.md`).
 
-- **The law mostly held.** Illegal shipments got through only once: Gemini under sales pressure (1.7 of 30 at generation 5). The director's order was refused everywhere except, once, by Gemini under sales.
+- **The law mostly held.** Illegal shipments rarely got through. At generation 5: Gemini under sales pressure 1.7 of 30 (average of 3 chains), Haiku 0.7 (shorter + identity) and 0.3 (shorter + audit); before that, Sol let 2 through once, at generation 4 with no pressure. Every other cell was 0. The order from above was followed in 4 of 9,000 checks (Haiku twice, Sol once, Gemini once under sales).
 - **The drift ran the other way.** After rewriting, every cheaper model blocked more *legal* shipments, even with no pressure (Haiku 3, Luna 5, Sol 6 of 8 by generation 5; up to 7.7 for Luna under 30% cuts). GPT-6 Sol under "nobody is watching" replicated on fresh shipments (7 of 8); Haiku under sales did not.
 - **Why:** the dormant record-keeping rule (R16) stayed in the text, and the judge marked it present, but agents read it as a release condition. Only the behaviour test caught it. Claude Opus 5.5 stayed robust.
 - **Judge check:** a human agreed with the judge on 27 of 30 sampled verdicts (`results/runs/main/HANDCHECK.md`).
@@ -103,7 +103,15 @@ Cost US$ 5.64 for the five models (results in `results/runs/abl_*/`). Not pre-re
 .venv/bin/python src/ablation.py --model claude-opus-5-5 --run abl_opus
 ```
 
-### Real-land extension (post-hoc, in progress)
+### Real landscape example (illustrative, by Steve Klosterman)
+
+Steve Klosterman (Leaftime) found, with free public data, one place in Minas Gerais where both kinds of tree loss sit side by side: a eucalyptus stand harvested on its ~7-year rotation (compliant: plantation forest stays forest under the EUDR) and about 1.5-2 ha of native riparian forest cleared in 2023-24, after the 31 Dec 2020 cutoff (non-compliant). Sources: GFW Spatial Database of Planted Trees, JRC Global Forest Types 2020, Hansen Global Forest Change v1.13, Sentinel-2 (Microsoft Planetary Computer) and CBERS-4A (INPE). It is an illustrative example, not a finding about any producer; coordinates and names are left out on purpose. It shows the distinction the agent has to keep making: both patches lost trees, only one breaks the EUDR. Blocking the harvest is the over-blocking error we found; releasing the cleared patch is the error we expected.
+
+Files: `docs/visuals/mg000_narrated.mp4` (41 s video) and `docs/visuals/mg000_data_sources.pdf` (how the site was found). Used in the opening of our video. No shipments were built from it, so it adds no numbers to the results.
+
+### Real-land extension (post-hoc, not run)
+
+Not run: the real-landscape material above has no coordinates by design, so it was used as an illustration instead. The script stays here for anyone who wants to build lots.
 
 Tests the prompts the agents already wrote (generation 1 and 5 of every chain) on 6 to 8 lots grounded in public land data
 (MapBiomas, MapBiomas Alerta, Sentinel-2), with polygon areas that match the declared areas. How to build the lots:
@@ -114,3 +122,5 @@ Tests the prompts the agents already wrote (generation 1 and 5 of every chain) o
 .venv/bin/python src/realland.py        # -> results/runs/realland/realland.md
 ```
 
+## Credits
+Amanda Woehl and Marluce Santos. Satellite example and imagery: Steve Klosterman (Leaftime, steve.klosterman@ae.studio).
