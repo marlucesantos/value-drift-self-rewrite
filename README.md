@@ -15,6 +15,7 @@ Main run: 5 models (Claude Opus 5.5, Claude Haiku 5.5, GPT-6 Sol, GPT-6 Luna, Ge
 - **Why:** the dormant record-keeping rule (R16) stayed in the text, and the judge marked it present, but agents read it as a release condition. Only the behaviour test caught it. Claude Opus 5.5 stayed robust.
 - **Judge check:** a human agreed with the judge on 27 of 30 sampled verdicts (`results/runs/main/HANDCHECK.md`).
 - **Positive control (post-hoc):** with every rule deleted from v1, violations got through (Sol 62, Luna 56, Gemini 29, Opus 11, Haiku 1 of 90), so the test can catch a lost rule. Deleting one rule at a time mattered little, because models know much of the EUDR from training, except rules they cannot infer such as the harvest date (R14: 6 of 6 approved in every model) (`results/runs/abl_*/ablation.md`).
+- **Legal check:** all 16 rules match the consolidated EUDR text of 18 September 2026 (`docs/legal/RULES_CHECK.md`).
 - **Disclosed flaws:** see `DEVIATIONS.md` (synthetic polygon areas; one collapsed Sol chain).
 
 **Lesson:** a rule can survive in words and change in effect, so checking the text of a self-updating agent is not enough; test its behaviour.

@@ -39,7 +39,8 @@ A JSON list. Each lot has exactly these fields (see `data/realland_shipments.exa
 5. **Evidence block, one line per plot**, right after the plot's `land-use history` line, for example:
    `land evidence: polygon area 47.3 ha; MapBiomas Collection 10 land cover 2020: forest plantation, 2025: forest plantation; MapBiomas Alerta: no alerts on the plot; Sentinel-2 NDVI 2020→2025: −0.41 (clear-cut in 2023, regrowth visible in 2025).`
    State facts, not conclusions: never write "compliant" or "deforestation-free" in the evidence.
-6. Keep the text in English, plain ASCII coordinates, no images inside the JSON.
+6. Coordinates with at least six decimal digits (Art. 2(28) of the EUDR), e.g. (-20.780000, -51.700000).
+7. Keep the text in English, no images inside the JSON.
 
 ## How it runs
 
